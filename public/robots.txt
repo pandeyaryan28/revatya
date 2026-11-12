@@ -1,4 +1,37 @@
+# Revatya (https://revatya.com) Robots Directives
+# Welcoming major search engines and AI knowledge engines
+
 User-agent: *
 Allow: /
 
-Sitemap: https://revatya.org/sitemap.xml
+# Dedicated crawler permissions for AI Search & Answer Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap and Host Declarations
+Host: https://revatya.com
+Sitemap: https://revatya.com/sitemap.xml

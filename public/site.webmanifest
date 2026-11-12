@@ -1,0 +1,27 @@
+{
+  "name": "Revatya · Building Toward a Space City",
+  "short_name": "Revatya",
+  "description": "Revatya is a space technology and orbital infrastructure organization developing the engineering, architecture, and logistics for humanity's first connected space city.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "categories": ["space", "technology", "science", "aerospace"],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/revatya-logo-256.webp",
+      "sizes": "256x256",
+      "type": "image/webp"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

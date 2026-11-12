@@ -17,7 +17,19 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   path: string;
+  keywords?: string[];
+  schemaType?: 'WebPage' | 'AboutPage' | 'ItemPage' | 'ContactPage';
+  ogImage?: string;
 }
+
+export const SITE_CONFIG = {
+  domain: 'https://revatya.com',
+  name: 'Revatya',
+  tagline: 'Space Technology & Orbital Infrastructure Company',
+  legalName: 'Revatya',
+  defaultOgImage: 'https://revatya.com/images/hero/orbital-city-hero.webp',
+  email: 'hello@revatya.com',
+} as const;
 
 export interface VisualAssetMeta {
   src: string;
@@ -109,94 +121,212 @@ export interface PartnerPathway {
 
 export const SEO_METADATA: Record<string, PageSeoMeta> = {
   home: {
-    title: 'Revatya · Building Toward a Space City',
+    title: 'Revatya · Space Technology & Orbital Infrastructure Company',
     description:
-      "Explore Revatya's vision for a future orbital city connecting habitation, research, manufacturing, and space logistics.",
+      "Revatya is a space technology company and orbital infrastructure organization developing the engineering, architecture, and logistics for humanity's first connected space city beyond Earth.",
     path: '/',
+    keywords: [
+      'space company',
+      'space startup',
+      'space startups',
+      'space technology',
+      'space tech companies',
+      'orbital city',
+      'space infrastructure',
+      'commercial space',
+      'aerospace engineering',
+      'microgravity manufacturing',
+      'space habitats',
+    ],
+    schemaType: 'WebPage',
+    ogImage: '/images/hero/orbital-city-hero.webp',
   },
   vision: {
-    title: 'Our Vision · Revatya',
+    title: 'Our Vision for Space Cities & Orbital Expansion · Revatya Space',
     description:
-      "Discover Revatya's long term ambition to develop a connected orbital environment for human activity and industry.",
+      "Discover Revatya's long term ambition as a space technology initiative developing an interconnected orbital environment for sustained human habitation, scientific research, and space industry.",
     path: '/vision',
+    keywords: [
+      'space exploration vision',
+      'future space city',
+      'orbital expansion',
+      'space startup vision',
+      'space colonization',
+      'orbital habitat company',
+    ],
+    schemaType: 'AboutPage',
+    ogImage: '/images/vision/vision-connected-ecosystem.webp',
   },
   city: {
-    title: 'The City Concept · Revatya',
+    title: 'Orbital City Architecture & Space Systems · Revatya',
     description:
-      "Explore the proposed systems, districts, and engineering questions behind Revatya's future space city.",
+      "Explore the engineering systems, districts, artificial gravity concepts, and structural architecture behind Revatya's future orbital space city.",
     path: '/city',
+    keywords: [
+      'space city architecture',
+      'orbital habitat design',
+      'artificial gravity space station',
+      'space engineering systems',
+      'orbital city concept',
+    ],
+    schemaType: 'ItemPage',
+    ogImage: '/images/city/orbital-city-exterior.webp',
   },
   cityAtlas: {
-    title: 'Interactive City Atlas · Revatya',
+    title: 'Interactive Orbital City Atlas & Systems Map · Revatya',
     description:
-      'Explore a conceptual systems map of the districts, dependencies, and infrastructure that may form a future orbital city.',
+      'Navigate an interactive systems map of the districts, dependencies, and infrastructure that power a next-generation orbital space city.',
     path: '/city-atlas',
+    keywords: [
+      'orbital systems map',
+      'space city atlas',
+      'space infrastructure districts',
+      'orbital port',
+      'life support ECLSS',
+    ],
+    schemaType: 'ItemPage',
+    ogImage: '/images/districts/district-01-habitation.webp',
   },
   applications: {
-    title: 'What a Space City Could Enable · Revatya',
+    title: 'Commercial Space Applications & Microgravity Industry · Revatya',
     description:
-      'Explore potential applications in microgravity manufacturing, orbital logistics, research, resource utilisation, and habitation.',
+      'Explore commercial space opportunities in microgravity manufacturing, orbital logistics, space resources, research laboratories, and space habitation.',
     path: '/applications',
+    keywords: [
+      'commercial space company',
+      'microgravity manufacturing startup',
+      'orbital logistics',
+      'space tech applications',
+      'space industry',
+    ],
+    schemaType: 'WebPage',
+    ogImage: '/images/applications/microgravity-manufacturing.webp',
   },
   spaceEconomy: {
-    title: 'The Space Economy · Revatya',
+    title: 'The Commercial Space Economy & Infrastructure · Revatya',
     description:
-      'Examine the potential commercial logic, use cases, and challenges behind shared orbital infrastructure.',
+      'Examine the economic logic, investment models, and industrial challenges behind shared orbital infrastructure in the emerging space economy.',
     path: '/space-economy',
+    keywords: [
+      'commercial space economy',
+      'space startup business models',
+      'orbital infrastructure investment',
+      'space economy',
+    ],
+    schemaType: 'WebPage',
+    ogImage: '/images/economy/shared-utility-infrastructure.webp',
   },
   roadmap: {
-    title: 'Development Roadmap · Revatya',
+    title: 'Space Development Roadmap & Mission Horizons · Revatya',
     description:
-      "Follow Revatya's proposed pathway from foundational research to a future orbital city.",
+      "Follow Revatya's structured development pathway from foundational aerospace research and analogs to an operational orbital city.",
     path: '/roadmap',
+    keywords: [
+      'space company roadmap',
+      'orbital development timeline',
+      'space startup milestones',
+      'aerospace engineering roadmap',
+    ],
+    schemaType: 'WebPage',
+    ogImage: '/images/roadmap/stage-04-initial-orbital-node.webp',
   },
   research: {
-    title: 'Research and Engineering · Revatya',
+    title: 'Space Research, Microgravity & ECLSS Engineering · Revatya',
     description:
-      'Explore the technical questions shaping future orbital habitats, infrastructure, life support, and industry.',
+      'Explore the technical research programmes shaping orbital life support, radiation shielding, automated docking, and microgravity materials engineering.',
     path: '/research',
+    keywords: [
+      'space research company',
+      'ECLSS engineering',
+      'space radiation shielding',
+      'microgravity science',
+      'space technology research',
+    ],
+    schemaType: 'ItemPage',
+    ogImage: '/images/research/rp-01-eclss-loop.webp',
   },
   insights: {
-    title: 'Insights and Publications · Revatya',
+    title: 'Insights & Aerospace Publications · Revatya',
     description:
-      "Revatya's publications explore the engineering, architecture, economics, and systems questions behind a future space city.",
+      "Revatya's technical publications exploring the engineering, architecture, economics, and systems questions behind a future space city.",
     path: '/insights',
+    keywords: [
+      'space technology insights',
+      'aerospace engineering papers',
+      'orbital city research',
+      'space startup publications',
+    ],
+    schemaType: 'WebPage',
   },
   updates: {
-    title: 'Progress Updates · Revatya',
+    title: 'Progress Updates & Engineering Log · Revatya Space',
     description:
-      'Follow the questions Revatya is investigating, the work being completed, and the decisions that shape the development pathway.',
+      'Follow the engineering questions Revatya is investigating, active research work, and key milestones in our space development pathway.',
     path: '/updates',
+    keywords: [
+      'space company updates',
+      'orbital city progress',
+      'aerospace startup updates',
+      'revatya news',
+    ],
+    schemaType: 'WebPage',
   },
   partners: {
-    title: 'Partners and Collaborators · Revatya',
+    title: 'Aerospace Partnerships & Space Industry Collaborators · Revatya',
     description:
-      'Connect with Revatya about potential aerospace, research, technology, manufacturing, and strategic collaborations.',
+      'Connect with Revatya about aerospace engineering partnerships, research consortiums, microgravity testing, and commercial space collaborations.',
     path: '/partners',
+    keywords: [
+      'aerospace partnerships',
+      'space company collaborations',
+      'space tech joint ventures',
+      'commercial space partners',
+    ],
+    schemaType: 'WebPage',
+    ogImage: '/images/partners/multidisciplinary-engineering-deck.webp',
   },
   join: {
-    title: 'Join the Mission · Revatya',
+    title: 'Space Careers & Orbital Engineering Opportunities · Revatya',
     description:
-      'Bring your expertise in engineering, science, architecture, manufacturing, human factors, or economics to a difficult orbital infrastructure problem.',
+      "Bring your expertise in aerospace engineering, systems design, life support, materials science, or space economics to humanity's next frontier.",
     path: '/join',
+    keywords: [
+      'space startup jobs',
+      'aerospace careers',
+      'space company hiring',
+      'space engineering roles',
+      'work in space tech',
+    ],
+    schemaType: 'WebPage',
   },
   contact: {
-    title: 'Contact Revatya',
+    title: 'Contact Revatya · Space Tech & Aerospace Initiatives',
     description:
-      'Contact Revatya about research, technology, aerospace infrastructure, commercial applications, or partnerships.',
+      'Contact Revatya regarding aerospace research, commercial space applications, engineering collaborations, partnerships, or press inquiries.',
     path: '/contact',
+    keywords: [
+      'contact space company',
+      'revatya contact',
+      'aerospace enquiries',
+      'space startup contact',
+    ],
+    schemaType: 'ContactPage',
   },
   privacy: {
     title: 'Privacy Notice · Revatya',
     description:
       'How Revatya collects, validates, and stores enquiry and contributor interest submissions.',
     path: '/privacy',
+    keywords: ['revatya privacy', 'privacy notice'],
+    schemaType: 'WebPage',
   },
   terms: {
     title: 'Terms of Use · Revatya',
     description:
-      'Terms governing the use of the Revatya website and conceptual engineering materials.',
+      'Terms governing the use of the Revatya website and conceptual aerospace engineering materials.',
     path: '/terms',
+    keywords: ['revatya terms', 'terms of use'],
+    schemaType: 'WebPage',
   },
 };
 

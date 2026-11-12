@@ -1,18 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://revatya.org/</loc><priority>1.0</priority></url>
-  <url><loc>https://revatya.org/vision</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/city</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/city-atlas</loc><priority>0.8</priority></url>
-  <url><loc>https://revatya.org/applications</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/space-economy</loc><priority>0.8</priority></url>
-  <url><loc>https://revatya.org/roadmap</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/research</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/insights</loc><priority>0.7</priority></url>
-  <url><loc>https://revatya.org/updates</loc><priority>0.7</priority></url>
-  <url><loc>https://revatya.org/partners</loc><priority>0.8</priority></url>
-  <url><loc>https://revatya.org/join</loc><priority>0.8</priority></url>
-  <url><loc>https://revatya.org/contact</loc><priority>0.9</priority></url>
-  <url><loc>https://revatya.org/privacy</loc><priority>0.4</priority></url>
-  <url><loc>https://revatya.org/terms</loc><priority>0.4</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://revatya.com/</loc>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/hero/orbital-city-hero.webp</image:loc>
+      <image:title>Revatya Orbital City Observation Gallery</image:title>
+      <image:caption>Human eye level interior view of the Revatya orbital space city with approaching spacecraft and Earth below.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/brand/revatya-logo-256.webp</image:loc>
+      <image:title>Revatya Space Technology Logo</image:title>
+      <image:caption>Official brand mark of Revatya, a space technology initiative developing an orbital city beyond Earth.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/vision</loc>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/vision/vision-connected-ecosystem.webp</image:loc>
+      <image:title>Connected Orbital Space Ecosystem</image:title>
+      <image:caption>Visualisation of shared orbital infrastructure connecting habitation, research, and logistics.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/city</loc>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/city/orbital-city-exterior.webp</image:loc>
+      <image:title>Revatya Orbital City Exterior Architecture</image:title>
+      <image:caption>Exterior perspective of the connected orbital space city architecture.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/city/orbital-city-cutaway.webp</image:loc>
+      <image:title>Orbital City Structural Section Cutaway</image:title>
+      <image:caption>Architectural section cutaway showing concentric rings and pressure volume layers.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/city/orbital-habitation-commons.webp</image:loc>
+      <image:title>Orbital Habitation Commons</image:title>
+      <image:caption>Architectural interior commons inside the artificial gravity habitation district.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/city-atlas</loc>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/districts/district-01-habitation.webp</image:loc>
+      <image:title>Habitation District - Revatya City Atlas</image:title>
+      <image:caption>District 01: Rotational artificial gravity human habitation architecture.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/districts/district-02-orbital-port.webp</image:loc>
+      <image:title>Orbital Port and Logistics District</image:title>
+      <image:caption>District 02: Spacecraft docking berths and automated orbital cargo logistics.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/districts/district-03-research.webp</image:loc>
+      <image:title>Orbital Science and Research District</image:title>
+      <image:caption>District 03: Multidisciplinary microgravity laboratory modules.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/applications</loc>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/applications/microgravity-manufacturing.webp</image:loc>
+      <image:title>Microgravity Manufacturing in Space</image:title>
+      <image:caption>Orbital manufacturing facility for advanced semiconductors, optical fibres, and metallurgy.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/applications/orbital-logistics-port.webp</image:loc>
+      <image:title>Orbital Logistics and Transportation Hub</image:title>
+      <image:caption>Space logistics operations and orbital transfer vehicle servicing.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/roadmap</loc>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/roadmap/stage-01-foundational-research.webp</image:loc>
+      <image:title>Stage 01 Foundational Space Research</image:title>
+      <image:caption>Initial engineering research and architectural physics modeling.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/roadmap/stage-04-initial-orbital-node.webp</image:loc>
+      <image:title>Stage 04 Initial Orbital Node</image:title>
+      <image:caption>First on-orbit connected infrastructure node in low Earth orbit.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/research</loc>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/research/rp-01-eclss-loop.webp</image:loc>
+      <image:title>Closed-Loop Environmental Life Support Systems (ECLSS)</image:title>
+      <image:caption>Engineering schematic of closed-loop water, oxygen, and thermal recycling for orbital habitats.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/research/rp-02-radiation-shielding.webp</image:loc>
+      <image:title>Orbital Radiation Shielding Systems</image:title>
+      <image:caption>Multi-barrier radiation protection design for long-duration human space habitation.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/insights</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://revatya.com/updates</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://revatya.com/partners</loc>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/partners/multidisciplinary-engineering-deck.webp</image:loc>
+      <image:title>Multidisciplinary Aerospace Collaboration</image:title>
+      <image:caption>Engineering collaboration deck for commercial space and research partners.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://revatya.com/join</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revatya.com/contact</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://revatya.com/privacy</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://revatya.com/terms</loc>
+    <priority>0.4</priority>
+  </url>
 </urlset>

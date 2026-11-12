@@ -14,6 +14,7 @@ import { JoinPage } from '../pages/JoinPage';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { BRAND_CONTENT } from '../data/siteContent';
+import { App } from '../App';
 
 describe('Revatya Website Canonical Content, Interactive Systems & Form Integrity', () => {
   beforeEach(() => {
@@ -421,5 +422,82 @@ describe('Revatya Website Canonical Content, Interactive Systems & Form Integrit
     const footerEmailLink = footerContainer.querySelector('a[href="mailto:hello@revatya.com"]');
     expect(footerEmailLink).toBeInTheDocument();
     expect(footerEmailLink?.textContent).toContain('hello@revatya.com');
+  });
+
+  it('injects space-company SEO metadata, canonical revatya.com URLs, and JSON-LD schema graphs', async () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    // Verify Title and Meta tags on Home
+    expect(document.title).toContain('Space Technology');
+    const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+    expect(description).toContain('space technology company');
+
+    const keywords = document.querySelector('meta[name="keywords"]')?.getAttribute('content');
+    expect(keywords).toContain('space company');
+    expect(keywords).toContain('space startup');
+    expect(keywords).toContain('orbital city');
+
+    const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    expect(canonical).toBe('https://revatya.com');
+
+    // Verify JSON-LD script
+    const scriptEl = document.getElementById('revatya-route-schema');
+    expect(scriptEl).toBeInTheDocument();
+    const schema = JSON.parse(scriptEl?.textContent || '{}');
+    expect(schema['@context']).toBe('https://schema.org');
+    expect(schema['@graph']).toHaveLength(2);
+
+    const breadcrumbs = schema['@graph'].find((item: any) => item['@type'] === 'BreadcrumbList');
+    expect(breadcrumbs).toBeDefined();
+    expect(breadcrumbs.itemListElement[0].item).toBe('https://revatya.com/');
+
+    unmount();
+  });
+
+  it('renders research, insights, updates, and redirects space-economy route', async () => {
+    // 1. Research Page
+    const { unmount: unmountResearch } = render(
+      <MemoryRouter initialEntries={['/research']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/Separating established science from open hypotheses/i)).toBeInTheDocument();
+    expect(document.title).toContain('Space Research');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://revatya.com/research');
+    unmountResearch();
+
+    // 2. Insights Page
+    const { unmount: unmountInsights } = render(
+      <MemoryRouter initialEntries={['/insights']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/PUBLICATION ARCHIVE/i)).toBeInTheDocument();
+    expect(document.title).toContain('Aerospace Publications');
+    unmountInsights();
+
+    // 3. Updates Page
+    const { unmount: unmountUpdates } = render(
+      <MemoryRouter initialEntries={['/updates']}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/STAGE 01 FOUNDATIONAL RESEARCH IN PROGRESS/i)).toBeInTheDocument();
+    expect(document.title).toContain('Progress Updates');
+    unmountUpdates();
+
+    // 4. Space Economy Redirect
+    const { unmount: unmountRedirect } = render(
+      <MemoryRouter initialEntries={['/space-economy']}>
+        <App />
+      </MemoryRouter>
+    );
+    // Should redirect to /applications
+    expect(screen.getByText(/Shared infrastructure for orbital industry and research/i)).toBeInTheDocument();
+    unmountRedirect();
   });
 });
