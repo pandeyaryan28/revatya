@@ -72,13 +72,12 @@
   transition: opacity .8s ease;
 }
 .orbital-gallery__scene[aria-hidden="true"] { opacity: 0; }
-.orbital-gallery__scene[data-view="commons"] { object-position: 71% center; }
-/* Keep the group above the copy when the gallery becomes taller than the photo. */
+.orbital-gallery__scene[data-view="commons"] { object-position: 64% center; }
+/* Frame the span from the Earth's horizon to the garden paths on narrow screens. */
 @media (max-aspect-ratio: 5/4) {
   .orbital-gallery__scene[data-view="commons"] {
-    height: min(66%, 128vw);
-    object-position: 87% center;
-    mask-image: linear-gradient(black 55%, transparent);
+    height: min(76%, 137vw);
+    mask-image: linear-gradient(black 60%, transparent);
   }
 }
 .orbital-gallery::after {
@@ -197,6 +196,7 @@
 .orbital-picker svg { position: absolute; top: 50%; right: 0; transform: translateY(-50%); pointer-events: none; }
 .orbital-district__photo { display: grid; overflow: hidden; }
 .orbital-district__image { grid-area: 1 / 1; min-width: 0; aspect-ratio: 2.04; }
+.orbital-district__image[src*="/orbital-city/"] { object-position: center 29%; }
 .orbital-district__image[data-pending=true]:nth-child(2) { opacity: 0; }
 .orbital-district__image[data-pending=false]:nth-child(2) { animation: district-photo .52s var(--ease); }
 .orbital-district__intro { margin: 30px 0; }
@@ -320,8 +320,7 @@
 .orbital-apps__body { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 .orbital-apps__viewer { position: relative; overflow: hidden; }
 .orbital-apps__viewer img { height: clamp(340px, 57svh, 800px); max-height: 42vw; animation: orbitalFocus .4s ease; }
-.orbital-apps__viewer img[src$="/botany.webp"] { object-position: 65% center; }
-.orbital-apps__viewer img[src$="/fibre.webp"] { object-position: 43% center; }
+.orbital-apps__viewer img[src$="/botanical-lab.webp"] { object-position: 65% center; }
 .orbital-apps__viewer::after {
   position: absolute;
   content: "";

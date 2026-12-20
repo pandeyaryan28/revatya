@@ -1,22 +1,22 @@
 # Revatya concept artwork
 
-The homepage scenes and the Life in Orbit series are concept illustrations made with OpenAI image generation and encoded as WebP. The short silent film combines existing flythrough clips from the project.
+The homepage scenes and the orbital city series are concept illustrations made with OpenAI image generation and encoded as WebP. The short silent film combines existing flythrough clips from the project.
 
-## Life in Orbit
+## The orbital city
 
-The [12 illustrations](../public/images/life-in-orbit) imagine everyday life in the proposed city. The people and interiors are fictional. The series uses candid expressions, warm materials and the blue curve of Earth to connect the different districts.
+The [12 illustrations](../public/images/orbital-city) imagine how entire neighbourhoods could connect around the proposed ring. The interiors and their inhabitants are fictional. Elevated viewpoints show paths between buildings, with distant people giving a sense of scale. Planted terraces, warm materials and glimpses of Earth connect the different districts.
 
 | Scene | Where it appears |
 | --- | --- |
-| Breakfast with friends, a fluid experiment, optical work and a reunion at the port | A day in orbit, district explorer and city atlas |
-| A private reading nook and a hydroponic garden | District explorer and city atlas |
-| Neighbours sharing coffee | City gallery |
-| Optical fibre inspection and two visitors watching sunrise | Applications |
-| A scientist observing a seedling | Research and Applications |
-| A resident resting with headphones | Human factors and habitation |
-| Designers reviewing a scale model | Research notes |
+| Café promenade, science quarter, glass workshops and passenger terminal | A day in orbit, district explorer and city atlas |
+| Residential walkway and hydroponic gardens | District explorer and city atlas |
+| Civic gardens and residential terraces | City gallery |
+| Optical fibre production hall and public observatory | Applications |
+| Botanical laboratory | Research and Applications |
+| Reading courtyard | Human factors and habitation |
+| City design studio | Research notes |
 
-These WebP files are maintained separately from the original artwork in the media generation script. Keep the people and the horizon visible in both narrow and wide crops.
+These WebP files are maintained separately from the original artwork in the media generation script. Check both narrow and wide crops for the Earth’s horizon, the main architectural feature and signs of activity in the distance.
 
 ## Orbital exterior
 

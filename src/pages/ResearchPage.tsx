@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown, Plus } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
 import {
+  BOTANICAL_LAB,
   LONG_HORIZON_PROSPECTING_BRIEF,
   RESEARCH_PROGRAMMES,
   RESEARCH_STATUS_FRAMEWORK,
@@ -113,7 +114,7 @@ export function ResearchPage() {
     <div className="rv-exploration rv-research">
       <PageMeta pageKey="research" />
       <header className="rv-research-heading">
-        <img src="/images/life-in-orbit/botany.webp" alt="A scientist studies the roots of a seedling in an orbital lab overlooking Earth." />
+        <img src={BOTANICAL_LAB.src} alt={BOTANICAL_LAB.alt} />
         <div className="page-intro">
           <span className="micro section-kicker">Research</span>
           <h1>The science of<br />living in orbit.</h1>
