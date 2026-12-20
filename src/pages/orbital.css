@@ -72,6 +72,15 @@
   transition: opacity .8s ease;
 }
 .orbital-gallery__scene[aria-hidden="true"] { opacity: 0; }
+.orbital-gallery__scene[data-view="commons"] { object-position: 71% center; }
+/* Keep the group above the copy when the gallery becomes taller than the photo. */
+@media (max-aspect-ratio: 5/4) {
+  .orbital-gallery__scene[data-view="commons"] {
+    height: min(66%, 128vw);
+    object-position: 87% center;
+    mask-image: linear-gradient(black 55%, transparent);
+  }
+}
 .orbital-gallery::after {
   content: "";
   z-index: -1;
@@ -310,9 +319,9 @@
 .orbital-apps__intro p { width: 41%; font-size: clamp(17px, 1.45vw, 25px); }
 .orbital-apps__body { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 .orbital-apps__viewer { position: relative; overflow: hidden; }
-.orbital-apps__viewer img { height: clamp(340px, 57svh, 800px); animation: orbitalFocus .4s ease; }
-/* Trim the letterbox bars in the original wide cleanroom rendering. */
-.orbital-apps__viewer img[src$="microgravity-manufacturing.webp"] { transform: scale(1.2); }
+.orbital-apps__viewer img { height: clamp(340px, 57svh, 800px); max-height: 42vw; animation: orbitalFocus .4s ease; }
+.orbital-apps__viewer img[src$="/botany.webp"] { object-position: 65% center; }
+.orbital-apps__viewer img[src$="/fibre.webp"] { object-position: 43% center; }
 .orbital-apps__viewer::after {
   position: absolute;
   content: "";
@@ -383,7 +392,6 @@
   .orbital-apps__intro p { width: 100%; font-size: 17px; margin-top: 18px; }
   .orbital-apps__visual .orbital-picker { border-top: var(--orbital-rule); }
   .orbital-apps__reader .orbital-apps__inline { display: block; margin-bottom: 28px; aspect-ratio: 16/10; }
-  .orbital-apps__reader #microgravity-manufacturing .orbital-apps__inline { aspect-ratio: 2.16; }
   .orbital-apps__reader article { min-height: 0; padding-bottom: 72px; scroll-margin-top: 14px; }
   .orbital-apps__reader article:last-child { min-height: 0; }
 }

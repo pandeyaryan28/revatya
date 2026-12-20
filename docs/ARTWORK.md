@@ -1,6 +1,22 @@
 # Revatya concept artwork
 
-The three new website scenes use the built-in OpenAI image generation tool. The images are concept illustrations. The originals were encoded as WebP for the site. The short silent film combines existing flythrough clips from the project.
+The homepage scenes and the Life in Orbit series are concept illustrations made with OpenAI image generation and encoded as WebP. The short silent film combines existing flythrough clips from the project.
+
+## Life in Orbit
+
+The [12 illustrations](../public/images/life-in-orbit) imagine everyday life in the proposed city. The people and interiors are fictional. The series uses candid expressions, warm materials and the blue curve of Earth to connect the different districts.
+
+| Scene | Where it appears |
+| --- | --- |
+| Breakfast with friends, a fluid experiment, optical work and a reunion at the port | A day in orbit, district explorer and city atlas |
+| A private reading nook and a hydroponic garden | District explorer and city atlas |
+| Neighbours sharing coffee | City gallery |
+| Optical fibre inspection and two visitors watching sunrise | Applications |
+| A scientist observing a seedling | Research and Applications |
+| A resident resting with headphones | Human factors and habitation |
+| Designers reviewing a scale model | Research notes |
+
+These WebP files are maintained separately from the original artwork in the media generation script. Keep the people and the horizon visible in both narrow and wide crops.
 
 ## Orbital exterior
 

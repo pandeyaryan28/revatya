@@ -48,6 +48,7 @@ export function CityPage() {
         {views.map(({ id, src, alt }, i) => (
           <img
             key={id}
+            data-view={id}
             src={src}
             alt={alt}
             aria-hidden={activeView !== i}

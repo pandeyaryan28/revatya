@@ -21,7 +21,7 @@ function CityPreview() {
       <div className="city-photo" data-reveal="image">
         <div className="city-stills">
           {neighbourhoods.map(({ image, id }, i) => (
-            <img key={id} src={image.src} alt={image.alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
+            <img key={id} data-district={id} src={image.src} alt={image.alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
           ))}
         </div>
         <Link className="atlas-label" to={`/city-atlas#${district.id}`}><Map size={17} /> View on city atlas</Link>

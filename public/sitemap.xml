@@ -10,6 +10,11 @@
       <image:caption>Concept of a ring-shaped city above Earth at sunrise.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://revatya.com/images/life-in-orbit/breakfast.webp</image:loc>
+      <image:title>A Day in Orbit</image:title>
+      <image:caption>Friends share breakfast in a proposed observation cupola overlooking Earth.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://revatya.com/images/brand/revatya-logo-256.webp</image:loc>
       <image:title>Revatya Space Technology Logo</image:title>
       <image:caption>Official brand mark of Revatya, a space technology initiative developing an orbital city beyond Earth.</image:caption>
@@ -38,37 +43,37 @@
       <image:caption>Architectural section cutaway showing concentric rings and pressure volume layers.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/city/orbital-habitation-commons.webp</image:loc>
+      <image:loc>https://revatya.com/images/life-in-orbit/commons.webp</image:loc>
       <image:title>Orbital Habitation Commons</image:title>
-      <image:caption>Architectural interior commons inside the artificial gravity habitation district.</image:caption>
+      <image:caption>Neighbours share coffee in the proposed residential commons above Earth.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://revatya.com/city-atlas</loc>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/districts/district-01-habitation.webp</image:loc>
+      <image:loc>https://revatya.com/images/life-in-orbit/cabin.webp</image:loc>
       <image:title>Habitation District - Revatya City Atlas</image:title>
-      <image:caption>District 01: Rotational artificial gravity human habitation architecture.</image:caption>
+      <image:caption>A resident reads beside the window of a private cabin.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/districts/district-02-orbital-port.webp</image:loc>
+      <image:loc>https://revatya.com/images/life-in-orbit/arrivals.webp</image:loc>
       <image:title>Orbital Port and Logistics District</image:title>
-      <image:caption>District 02: Spacecraft docking berths and automated orbital cargo logistics.</image:caption>
+      <image:caption>A reunion in the arrivals hall of the orbital port.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/districts/district-03-research.webp</image:loc>
+      <image:loc>https://revatya.com/images/life-in-orbit/research.webp</image:loc>
       <image:title>Orbital Science and Research District</image:title>
-      <image:caption>District 03: Multidisciplinary microgravity laboratory modules.</image:caption>
+      <image:caption>Researchers observe a droplet in a microgravity experiment.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://revatya.com/applications</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/applications/microgravity-manufacturing.webp</image:loc>
+      <image:loc>https://revatya.com/images/life-in-orbit/fibre.webp</image:loc>
       <image:title>Microgravity Manufacturing in Space</image:title>
-      <image:caption>Orbital manufacturing facility for advanced semiconductors, optical fibres, and metallurgy.</image:caption>
+      <image:caption>Engineers examine optical fibre in a proposed orbital workshop.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://revatya.com/images/applications/orbital-logistics-port.webp</image:loc>
@@ -94,6 +99,11 @@
     <loc>https://revatya.com/research</loc>
     <priority>0.9</priority>
     <image:image>
+      <image:loc>https://revatya.com/images/life-in-orbit/botany.webp</image:loc>
+      <image:title>Botany in Orbit</image:title>
+      <image:caption>A scientist studies a seedling in a proposed orbital laboratory.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://revatya.com/images/research/rp-01-eclss-loop.webp</image:loc>
       <image:title>Closed-Loop Environmental Life Support Systems (ECLSS)</image:title>
       <image:caption>Engineering schematic of closed-loop water, oxygen, and thermal recycling for orbital habitats.</image:caption>
@@ -107,6 +117,11 @@
   <url>
     <loc>https://revatya.com/insights</loc>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://revatya.com/images/life-in-orbit/notes.webp</image:loc>
+      <image:title>Orbital City Design</image:title>
+      <image:caption>Two designers compare a scale model with sketches of the city.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://revatya.com/updates</loc>

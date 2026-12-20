@@ -55,7 +55,8 @@ const features = {
     label: 'Publications',
     heading: 'Research notes.',
     body: 'Our first technical briefs are in preparation. In the meantime, explore the questions, proposed designs and testing methods behind our eight research programmes.',
-    action: 'Browse research', path: '/research#programmes', image: '/images/research/rp-03-modular-coupler.webp',
+    action: 'Browse research', path: '/research#programmes', image: '/images/life-in-orbit/notes.webp',
+    alt: 'Two designers compare a model of the orbital city with their sketches above Earth.',
   },
   updates: {
     label: 'Project updates',
@@ -84,7 +85,7 @@ export function CompanyPage({ type }: { type: keyof typeof features }) {
         <p className="intro-copy">{feature.body}</p>
         <Link className="pill" to={feature.path}>{feature.action}<ArrowRight size={18} /></Link>
       </div>
-      <img src={feature.image} alt="" data-reveal />
+      <img src={feature.image} alt={'alt' in feature ? feature.alt : ''} data-reveal />
     </section>
   );
 }
