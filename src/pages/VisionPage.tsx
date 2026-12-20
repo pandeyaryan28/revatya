@@ -1,113 +1,52 @@
-import React from 'react';
-import { VISION_CONTENT } from '../data/siteContent';
-import { GlassCard } from '../components/ui/GlassCard';
-import { SectionHeader } from '../components/ui/SectionHeader';
-import { ScrollReveal } from '../components/ui/ScrollReveal';
-import { PlanetaryCardSection } from '../components/ui/PlanetaryCardSection';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { PageMeta } from '../components/seo/PageMeta';
-import { HeroSection } from '../components/ui/HeroSection';
+import { VISION_CONTENT } from '../data/siteContent';
+import './story.css';
 
-export const VisionPage: React.FC = () => {
+export function VisionPage() {
   return (
-    <div className="space-y-20 md:space-y-28 pb-16">
+    <>
       <PageMeta pageKey="vision" />
-      {/* HERO */}
-      <HeroSection
-        eyebrow={VISION_CONTENT.hero.eyebrow}
-        headline={VISION_CONTENT.hero.headline}
-        body={VISION_CONTENT.hero.body}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
-        {/* THE PROBLEM WE ARE EXPLORING WITH BESPOKE VISUAL */}
-      <ScrollReveal variant="scale-glass">
-        <GlassCard padding="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-[#71717A]">
-                CONTEXT
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                {VISION_CONTENT.problemWeAreExploring.title}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                {VISION_CONTENT.problemWeAreExploring.body}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-[#04060A] border border-slate-900/10 dark:border-white/[0.1]">
-                <img
-                  src={VISION_CONTENT.problemWeAreExploring.image.src}
-                  alt={VISION_CONTENT.problemWeAreExploring.image.alt}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </div>
-          </div>
-        </GlassCard>
-      </ScrollReveal>
-
-      {/* 7 GUIDING PRINCIPLES */}
-      <section className="space-y-12">
-        <ScrollReveal variant="fade-up">
-          <SectionHeader
-            eyebrow="ARCHITECTURAL ETHOS"
-            title="Seven guiding principles."
-            description="These rules govern how Revatya conducts research, frames engineering problems, and communicates progress."
-          />
-        </ScrollReveal>
-
-        <PlanetaryCardSection
-          variant="card"
-          orbitLabel="SEVEN GUIDING PRINCIPLES ORBIT"
-          itemIds={VISION_CONTENT.principles.map((p) => p.number)}
-        >
-          {VISION_CONTENT.principles.map((principle) => (
-            <GlassCard key={principle.number} className="space-y-4 flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <span className="text-xs font-mono font-semibold text-slate-400 dark:text-[#71717A]">
-                  PRINCIPLE {principle.number}
-                </span>
-                <h3 className="text-xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                  {principle.title}
-                </h3>
-                <p className="text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                  {principle.description}
-                </p>
-              </div>
-            </GlassCard>
-          ))}
-        </PlanetaryCardSection>
+      <section className="story-hero vision-hero">
+        <img src="/images/hero/gallery.webp" alt="An adult and a child looking out at Earth from a proposed orbital gallery" fetchPriority="high" />
+        <div className="page-intro">
+          <span className="section-kicker micro">Our vision</span>
+          <h1 className="display">A place to<br />call home.</h1>
+          <p className="intro-copy">Imagine finishing a shift in a lab, walking home through a garden and watching the sun rise over Earth. We want to understand what it would take to make that an ordinary day.</p>
+          <Link className="pill" to="/city">Explore the city <ArrowRight size={18} /></Link>
+        </div>
       </section>
-
-      {/* WHAT SUCCESS COULD LOOK LIKE */}
-      <ScrollReveal variant="scale-glass">
-        <GlassCard padding="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-[#71717A]">
-                LONG TERM OUTCOME
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                {VISION_CONTENT.whatSuccessCouldLookLike.title}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                {VISION_CONTENT.whatSuccessCouldLookLike.body}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-[#04060A] border border-slate-900/10 dark:border-white/[0.1]">
-                <img
-                  src={VISION_CONTENT.whatSuccessCouldLookLike.image.src}
-                  alt={VISION_CONTENT.whatSuccessCouldLookLike.image.alt}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </div>
+      <section className="story-chapter">
+        <span className="section-kicker micro" data-reveal>Why a city?</span>
+        <div>
+          <h2 className="display" data-reveal="follow">One port. Many destinations.</h2>
+          <div className="chapter-copy">
+            <p data-reveal>A laboratory in space needs power, cooling, fresh supplies and a way to send samples home. So does a factory. Today, planning a mission means accounting for every one of those needs.</p>
+            <p data-reveal>What if both facilities could plug into the same network? A single port could handle arrivals. One utility system could serve many buildings. A new research team could bring its equipment and connect to the city.</p>
+            <p data-reveal>That is the idea behind Revatya. We’re studying where sharing infrastructure could save resources, where it creates risks, and how to keep one failure from affecting an entire city.</p>
           </div>
-        </GlassCard>
-      </ScrollReveal>
+          <Link className="text-link" to="/applications" data-reveal>See six possible uses <ArrowRight size={18} /></Link>
+        </div>
+      </section>
+      <div className="vision-frame" data-reveal="image">
+        <img src={VISION_CONTENT.problemWeAreExploring.image.src} alt={VISION_CONTENT.problemWeAreExploring.image.alt} loading="lazy" />
       </div>
-    </div>
+      <section className="story-chapter principles">
+        <span className="section-kicker micro" data-reveal>Design principles</span>
+        <div>
+          <h2 className="display" data-reveal="follow">How we decide.</h2>
+          {VISION_CONTENT.principles.map(principle => (
+            <details key={principle.number} data-reveal="row">
+              <summary><span className="micro">{principle.number}</span>{principle.title} <Plus size={21} /></summary>
+              <p>{principle.description}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section className="story-end" data-reveal="sequence"><h2>Follow the work from Earth to orbit.</h2>
+        <Link className="pill" to="/roadmap">View the roadmap <ArrowUpRight size={18} /></Link>
+      </section>
+    </>
   );
-};
+}

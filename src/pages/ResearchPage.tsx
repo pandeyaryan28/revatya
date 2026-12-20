@@ -1,293 +1,145 @@
-import React, { useState } from 'react';
-import { HelpCircle, Microscope, CheckCircle2, Layers } from 'lucide-react';
-import {
-  RESEARCH_STATUS_FRAMEWORK,
-  RESEARCH_PROGRAMMES,
-  LONG_HORIZON_PROSPECTING_BRIEF,
-  ResearchEpistemicStatus,
-} from '../data/siteContent';
-import { GlassCard } from '../components/ui/GlassCard';
-import { AppleButton } from '../components/ui/AppleButton';
-import { ScrollReveal, StaggerGroup } from '../components/ui/ScrollReveal';
-import { PlanetaryCardSection } from '../components/ui/PlanetaryCardSection';
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown, Plus } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
-import { HeroSection } from '../components/ui/HeroSection';
+import {
+  LONG_HORIZON_PROSPECTING_BRIEF,
+  RESEARCH_PROGRAMMES,
+  RESEARCH_STATUS_FRAMEWORK,
+  type ResearchProgramme,
+} from '../data/siteContent';
+import './Exploration.css';
 
-export const ResearchPage: React.FC = () => {
-  const [selectedStatus, setSelectedStatus] = useState<ResearchEpistemicStatus | 'ALL'>('ALL');
+const statusFilters = RESEARCH_STATUS_FRAMEWORK.map(({ status }) => ({
+  status,
+  count: RESEARCH_PROGRAMMES.filter(programme => programme.epistemicStatus === status).length,
+})).filter(item => item.count);
 
-  const filteredProgrammes =
-    selectedStatus === 'ALL'
-      ? RESEARCH_PROGRAMMES
-      : RESEARCH_PROGRAMMES.filter((prog) => prog.epistemicStatus === selectedStatus);
-
+function ResearchBrief({ programme }: { programme: ResearchProgramme }) {
   return (
-    <div className="space-y-20 md:space-y-28 pb-16">
-      <PageMeta pageKey="research" />
-      {/* HERO */}
-      <HeroSection
-        eyebrow="RESEARCH & VALIDATION"
-        headline="Separating established science from open hypotheses."
-        body="Every technical claim at Revatya is categorized into one of six epistemic statuses so collaborators, engineers, and reviewers can distinguish established orbital literature from internal architectural hypotheses."
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
-        {/* 6 EPISTEMIC STATUS FRAMEWORK & INTERACTIVE FILTER */}
-      <section className="space-y-8">
-        <ScrollReveal variant="fade-up">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-xs font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-[#71717A]">
-                EPISTEMIC TAXONOMY
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                Six level epistemic status framework.
-              </h2>
-            </div>
-            {selectedStatus !== 'ALL' && (
-              <button
-                type="button"
-                onClick={() => setSelectedStatus('ALL')}
-                className="text-xs font-mono uppercase tracking-[0.14em] text-slate-600 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F7] underline underline-offset-4 cursor-pointer"
-              >
-                Reset filter (Show all {RESEARCH_PROGRAMMES.length})
-              </button>
-            )}
-          </div>
-        </ScrollReveal>
-
-        <StaggerGroup
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-          staggerMs={65}
-        >
-          {RESEARCH_STATUS_FRAMEWORK.map((item) => {
-            const isSelected = selectedStatus === item.status;
-            const count = RESEARCH_PROGRAMMES.filter((p) => p.epistemicStatus === item.status).length;
-            return (
-              <button
-                key={item.status}
-                type="button"
-                onClick={() =>
-                  setSelectedStatus((prev) => (prev === item.status ? 'ALL' : item.status))
-                }
-                aria-pressed={isSelected}
-                className={`text-left p-5 rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-3 ${
-                  isSelected
-                    ? 'bg-slate-950 text-white border-slate-950 dark:bg-[#F5F5F7] dark:text-[#020305] dark:border-[#F5F5F7]'
-                    : 'bg-white/75 dark:bg-[#0B0E14]/85 border-slate-900/[0.08] dark:border-white/[0.07] hover:border-slate-900/20 dark:hover:border-white/[0.18]'
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-xs font-mono font-semibold uppercase tracking-[0.14em] ${
-                        isSelected
-                          ? 'text-white dark:text-[#020305]'
-                          : 'text-slate-900 dark:text-[#F5F5F7]'
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                    <span
-                      className={`text-xs font-mono ${
-                        isSelected
-                          ? 'text-white/70 dark:text-[#020305]/70'
-                          : 'text-slate-400 dark:text-[#71717A]'
-                      }`}
-                    >
-                      {count} {count === 1 ? 'programme' : 'programmes'}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-sm sm:text-base leading-relaxed ${
-                      isSelected
-                        ? 'text-white/85 dark:text-[#020305]/80'
-                        : 'text-slate-600 dark:text-[#A1A1AA]'
-                    }`}
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </StaggerGroup>
-      </section>
-
-      {/* 8 RESEARCH PROGRAMMES WITH BESPOKE ENGINEERING VISUALS */}
-      <section className="space-y-8">
-        <ScrollReveal variant="fade-up">
-          <div className="flex items-center justify-between border-b border-slate-900/[0.08] dark:border-white/[0.07] pb-4">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-              Active & Planned Research Programmes ({filteredProgrammes.length})
-            </h2>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-slate-400 dark:text-[#71717A]">
-              Filter: {selectedStatus}
-            </span>
-          </div>
-        </ScrollReveal>
-
-        <PlanetaryCardSection
-          variant="dossier"
-          orbitLabel="RESEARCH PROGRAMMES ORBIT"
-          itemIds={filteredProgrammes.map((prog) => prog.id)}
-        >
-          {filteredProgrammes.map((prog) => (
-            <GlassCard key={prog.id} id={prog.id} padding="lg" className="space-y-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-slate-900/[0.08] dark:border-white/[0.07] pb-6">
-                <div className="lg:col-span-7 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-semibold text-slate-500 dark:text-[#A1A1AA]">
-                      {prog.code}
-                    </span>
-                    <span className="text-slate-300 dark:text-white/20">•</span>
-                    <span className="text-xs font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-[#A1A1AA]">
-                      {prog.epistemicStatus}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                    {prog.title}
-                  </h3>
-                  <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                    {prog.summary}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-5">
-                  <figure className="relative rounded-2xl overflow-hidden border border-slate-900/10 dark:border-white/[0.1] bg-[#04060A]">
-                    <div className="aspect-[16/9] w-full overflow-hidden">
-                      <img
-                        src={prog.image.src}
-                        alt={prog.image.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </div>
-                  </figure>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                    <Microscope className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                    <span>Established Background</span>
-                  </div>
-                  <p className="text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                    {prog.establishedBackground}
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                    <Layers className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                    <span>Revatya Hypothesis</span>
-                  </div>
-                  <p className="text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                    {prog.revatyaHypothesis}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 border-t border-slate-900/[0.08] dark:border-white/[0.07]">
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                    <HelpCircle className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                    <span>Research Questions</span>
-                  </div>
-                  <ul className="space-y-2">
-                    {prog.researchQuestions.map((q) => (
-                      <li key={q} className="text-sm sm:text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed flex items-start gap-2">
-                        <span className="text-slate-400 dark:text-[#71717A]">?</span>
-                        <span>{q}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="space-y-2.5">
-                  <div className="text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                    Concept Design Focus
-                  </div>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                    {prog.conceptDesignFocus}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                    <CheckCircle2 className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                    <span>Validation Requirements</span>
-                  </div>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                    {prog.validationRequirements}
-                  </p>
-                </div>
-              </div>
-            </GlassCard>
-          ))}
-        </PlanetaryCardSection>
-      </section>
-
-      {/* LONG HORIZON PROSPECTING BOUNDARY STUDY */}
-      <ScrollReveal variant="fade-up">
-        <GlassCard className="p-7 sm:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-[#A1A1AA]">
-                  {LONG_HORIZON_PROSPECTING_BRIEF.eyebrow}
-                </span>
-                <span className="text-slate-300 dark:text-white/20">•</span>
-                <span className="text-xs font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-[#A1A1AA]">
-                  {LONG_HORIZON_PROSPECTING_BRIEF.epistemicStatus}
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-                {LONG_HORIZON_PROSPECTING_BRIEF.headline}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-                {LONG_HORIZON_PROSPECTING_BRIEF.body}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <figure className="relative rounded-2xl overflow-hidden border border-slate-900/10 dark:border-white/[0.1] bg-[#04060A]">
-                <div className="aspect-[16/9] w-full overflow-hidden">
-                  <img
-                    src={LONG_HORIZON_PROSPECTING_BRIEF.image.src}
-                    alt={LONG_HORIZON_PROSPECTING_BRIEF.image.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </figure>
-            </div>
-          </div>
-        </GlassCard>
-      </ScrollReveal>
-
-      {/* CTA */}
-      <ScrollReveal variant="scale-in">
-        <GlassCard className="p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-              Collaborate on Stage 01 & Stage 02 validation.
-            </h2>
-            <p className="text-base text-slate-600 dark:text-[#A1A1AA]">
-              We work with university laboratories, extreme environment facilities, and domain specialists.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <AppleButton to="/partners" variant="primary" withArrow>
-              Partners & Collaborators
-            </AppleButton>
-            <AppleButton to="/join" variant="secondary">
-              Join / Contribute
-            </AppleButton>
-          </div>
-        </GlassCard>
-      </ScrollReveal>
+    <div className="rv-study-brief" id={programme.id + '-brief'}>
+      <div className="rv-study-visual">
+        <img alt={programme.image.alt} src={programme.image.src} />
+        <span className="micro">{programme.code} &nbsp; / &nbsp; Concept illustration</span>
+        <p>{programme.summary}</p>
+      </div>
+      <div className="rv-study-findings">
+        <h4>What we know</h4>
+        <p>{programme.establishedBackground}</p>
+        <h4>Open questions</h4>
+        <ul>{programme.researchQuestions.map(question => <li key={question}>{question}</li>)}</ul>
+        <h4>Revatya’s hypothesis</h4>
+        <p>{programme.revatyaHypothesis}</p>
+        <h4>Proposed design</h4>
+        <p>{programme.conceptDesignFocus}</p>
+        <h4>How to test it</h4>
+        <p>{programme.validationRequirements}</p>
       </div>
     </div>
   );
-};
+}
+
+function ResearchIndex({ initialId }: { initialId: string }) {
+  const [status, setStatus] = useState('');
+  const [expandedIds, setExpandedIds] = useState([initialId]);
+  const visible = RESEARCH_PROGRAMMES.filter(programme => !status || programme.epistemicStatus === status);
+
+  return (
+    <section className="rv-study-index" id="programmes">
+      <div className="rv-study-bar" data-reveal>
+        <h2>Programmes <sup aria-live="polite">{String(visible.length).padStart(2, '0')}</sup></h2>
+        <div className="rv-study-filter">
+          <select
+            value={status}
+            aria-label="Filter programmes by status"
+            onChange={event => {
+              setStatus(event.target.value);
+              setExpandedIds([]);
+            }}
+          >
+            <option value="">All statuses</option>
+            {statusFilters.map(({ status, count }) => (
+              <option key={status} value={status}>{status} ({count})</option>
+            ))}
+          </select>
+          <ChevronDown size={16} aria-hidden="true" />
+        </div>
+      </div>
+      {visible.map(programme => {
+        const expanded = expandedIds.includes(programme.id);
+        return (
+          <article className="rv-study" key={programme.id} id={programme.id}>
+            <h3 data-reveal="row">
+              <button
+                className="rv-study-trigger"
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={expanded ? programme.id + '-brief' : undefined}
+                onClick={() => setExpandedIds(ids => expanded
+                  ? ids.filter(id => id !== programme.id)
+                  : [...ids, programme.id]
+                )}
+              >
+                <span className="micro">{programme.code}</span>
+                <img alt="" src={programme.image.src} loading="lazy" />
+                <span className="rv-study-name">{programme.title}</span>
+                <span className="rv-study-status">{programme.epistemicStatus}</span>
+                <Plus strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </h3>
+            {expanded && <ResearchBrief programme={programme} />}
+          </article>
+        );
+      })}
+      <details className="rv-study-key">
+        <summary>What do the research labels mean? <Plus aria-hidden="true" /></summary>
+        <dl>
+          {RESEARCH_STATUS_FRAMEWORK.map(item => (
+            <div key={item.status}>
+              <dt>{item.status}</dt>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </section>
+  );
+}
+
+export function ResearchPage() {
+  const { hash } = useLocation();
+  const { image } = LONG_HORIZON_PROSPECTING_BRIEF;
+  return (
+    <div className="rv-exploration rv-research">
+      <PageMeta pageKey="research" />
+      <header className="rv-research-heading">
+        <img src="/images/applications/orbital-research-lab.webp" alt="Concept of scientists tending a plant experiment in an orbital laboratory." />
+        <div className="page-intro">
+          <span className="micro section-kicker">Research</span>
+          <h1>The science of<br />living in orbit.</h1>
+          <p>How would we keep the air clean, shield people from radiation and make a habitat feel like home? Explore the questions behind Revatya’s city concept.</p>
+        </div>
+      </header>
+
+      <ResearchIndex key={hash} initialId={hash.slice(1)} />
+
+      <section className="rv-prospect">
+        <div className="prospect-photo" data-reveal="image">
+          <img src={image.src} alt={image.alt} loading="lazy" />
+        </div>
+        <div data-reveal="sequence">
+          <span className="micro">Long-term research question</span>
+          <h2>Could asteroids supply the city?</h2>
+          <p>One day, robotic spacecraft could collect material for shielding or fuel. For now, our research asks whether a city could support laboratories, manufacturing and cargo operations using supplies from Earth alone.</p>
+        </div>
+      </section>
+      <section className="rv-field-end" data-reveal="sequence">
+        <h2>Contribute to the research.</h2>
+        <div>
+          <Link className="pill" to="/partners">Partner with us <ArrowUpRight size={18} /></Link>
+          <Link className="pill pill--line" to="/join">Share your expertise <ArrowUpRight size={18} /></Link>
+        </div>
+      </section>
+    </div>
+  );
+}

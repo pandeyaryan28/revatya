@@ -1,4 +1,4 @@
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { getFirestoreClient } from './firebase';
 import { sendGuildOrbitLead } from './guildOrbit';
 
@@ -10,7 +10,7 @@ export interface ContactInquiryInput {
   category: string;
   message: string;
   location?: string;
-  consent?: boolean;
+  consent: boolean;
   sourcePage?: string;
   originatingPage?: string;
   pathwayId?: string;
@@ -21,208 +21,121 @@ export interface JoinInterestInput {
   email: string;
   location?: string;
   discipline: string;
-  experienceSummary?: string;
+  experienceSummary: string;
   portfolioUrl?: string;
   interestStatement: string;
-  availability?: string;
-  consent?: boolean;
+  availability: string;
+  consent: boolean;
 }
 
 export interface SubmissionResult {
   ok: boolean;
-  referenceId: string;
-  storageMode: 'firestore' | 'local-ledger';
+  referenceId?: string;
+  storageMode: 'firestore' | 'guild-orbit' | 'none';
   submittedAtIso: string;
-  guildOrbitSuccess?: boolean;
+  guildOrbitSuccess: boolean;
   guildOrbitMessageId?: string;
   guildOrbitTaskId?: string;
 }
 
-const LOCAL_CONTACT_KEY = 'revatya_contact_inquiries_v1';
-const LOCAL_JOIN_KEY = 'revatya_join_interest_v1';
+function optionalFields(fields: Record<string, string | undefined>) {
+  const values: Record<string, string> = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (value?.trim()) values[key] = value.trim();
+  }
+  return values;
+}
 
-function saveToLocalLedger(storageKey: string, payload: Record<string, unknown>): string {
-  const refId = `RVT ${Date.now().toString(36).toUpperCase()} ${Math.random()
-    .toString(36)
-    .substring(2, 6)
-    .toUpperCase()}`;
+async function confirmWrite(write: Promise<void>) {
+  // The Firestore SDK can keep an offline write pending until connectivity returns.
+  // Bound the wait for confirmation without treating a queued write as delivery.
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const existingRaw = window.localStorage.getItem(storageKey);
-    const existing = existingRaw ? JSON.parse(existingRaw) : [];
-    existing.push({ referenceId: refId, ...payload });
-    window.localStorage.setItem(storageKey, JSON.stringify(existing));
+    const deadline = new Promise<boolean>((resolve) => {
+      timer = setTimeout(() => resolve(false), 8000);
+    });
+    return await Promise.race([write.then(() => true), deadline]);
   } catch {
-    // Ignore storage quota errors in restricted browsing contexts
+    return false;
+  } finally {
+    clearTimeout(timer);
   }
-  return refId;
 }
 
-export async function submitContactInquiry(
-  input: ContactInquiryInput
+async function deliver(
+  collectionName: 'contact_inquiries' | 'join_interest',
+  fields: Record<string, string | boolean>,
+  routing: Record<string, string> = {},
 ): Promise<SubmissionResult> {
   const submittedAtIso = new Date().toISOString();
+  if (fields.consent !== true) {
+    return { ok: false, storageMode: 'none', submittedAtIso, guildOrbitSuccess: false };
+  }
 
-  const cleanPayload: Record<string, unknown> = {
-    fullName: input.fullName.trim(),
-    email: input.email.trim(),
-    category: input.category,
-    message: input.message.trim(),
-    consent: input.consent ?? true,
-  };
-
-  if (input.organisation?.trim()) cleanPayload.organisation = input.organisation.trim();
-  if (input.role?.trim()) cleanPayload.role = input.role.trim();
-  if (input.location?.trim()) cleanPayload.location = input.location.trim();
-  if (input.sourcePage?.trim()) cleanPayload.sourcePage = input.sourcePage.trim();
-  if (input.originatingPage?.trim()) cleanPayload.originatingPage = input.originatingPage.trim();
-  if (input.pathwayId?.trim()) cleanPayload.pathwayId = input.pathwayId.trim();
-
-  let referenceId = '';
-  let storageMode: 'firestore' | 'local-ledger' = 'local-ledger';
-
-  const db = getFirestoreClient();
-  if (db && import.meta.env.VITE_FIREBASE_API_KEY) {
+  let referenceId: string | undefined;
+  let write = Promise.resolve(false);
+  if (import.meta.env.VITE_FIREBASE_API_KEY?.trim()) {
     try {
-      const docRef = await addDoc(collection(db, 'contact_inquiries'), {
-        ...cleanPayload,
-        createdAt: serverTimestamp(),
-      });
-      referenceId = docRef.id;
-      storageMode = 'firestore';
+      const db = getFirestoreClient();
+      if (db) {
+        // Reserve a shared ID so that an offline Firestore write cannot delay the webhook.
+        const ref = doc(collection(db, collectionName));
+        referenceId = ref.id;
+        write = confirmWrite(setDoc(ref, { ...fields, createdAt: serverTimestamp() }));
+      }
     } catch {
-      // Fall through to resilient local ledger if network/rules block unconfigured client
+      // If Firebase cannot initialise, Guild Orbit can still receive this message.
     }
   }
 
-  if (!referenceId) {
-    referenceId = saveToLocalLedger(LOCAL_CONTACT_KEY, {
-      ...cleanPayload,
-      createdAt: submittedAtIso,
-    });
-    storageMode = 'local-ledger';
-  }
-
-  // Forward inquiry to Guild Orbit channel and inbox
-  const isPartners =
-    input.originatingPage?.toLowerCase().includes('partner') ||
-    input.category.toLowerCase().includes('partnership') ||
-    input.category.toLowerCase().includes('collaboration');
-
-  const subject = isPartners
-    ? `Partnership Inquiry: ${input.category}`
-    : `Inquiry: ${input.category}`;
-
-  const metadata: Record<string, unknown> = {
-    source: 'Revatya Website',
-    originatingPage: input.originatingPage || (isPartners ? 'Partners Page' : 'Contact Page'),
-    category: input.category,
-    referenceId,
-  };
-
-  if (input.organisation?.trim()) metadata.organisation = input.organisation.trim();
-  if (input.role?.trim()) metadata.role = input.role.trim();
-  if (input.location?.trim()) metadata.location = input.location.trim();
-  if (input.pathwayId?.trim()) metadata.pathway = input.pathwayId.trim();
-  if (input.sourcePage?.trim()) metadata.linkOrReference = input.sourcePage.trim();
-
-  const guildRes = await sendGuildOrbitLead({
-    name: input.fullName.trim(),
-    email: input.email.trim(),
-    subject,
-    message: input.message.trim(),
-    createTask: true,
-    metadata,
-  });
+  const [stored, receipt] = await Promise.all([
+    write,
+    sendGuildOrbitLead({
+      form: collectionName === 'contact_inquiries' ? 'contact' : 'join',
+      ...fields, ...routing, referenceId,
+    }),
+  ]);
 
   return {
-    ok: true,
-    referenceId,
-    storageMode,
+    ok: stored || receipt.success,
+    referenceId: stored ? referenceId : receipt.messageId ?? receipt.taskId,
+    storageMode: stored ? 'firestore' : receipt.success ? 'guild-orbit' : 'none',
     submittedAtIso,
-    guildOrbitSuccess: guildRes.success,
-    guildOrbitMessageId: guildRes.messageId,
-    guildOrbitTaskId: guildRes.taskId,
+    guildOrbitSuccess: receipt.success,
+    guildOrbitMessageId: receipt.messageId,
+    guildOrbitTaskId: receipt.taskId,
   };
 }
 
-export async function submitJoinInterest(
-  input: JoinInterestInput
-): Promise<SubmissionResult> {
-  const submittedAtIso = new Date().toISOString();
+export function submitContactInquiry(input: ContactInquiryInput): Promise<SubmissionResult> {
+  const fullName = input.fullName.trim();
+  const email = input.email.trim();
+  const category = input.category.trim();
+  const message = input.message.trim();
+  const details = optionalFields({
+    organisation: input.organisation,
+    role: input.role,
+    location: input.location,
+  });
 
-  const cleanPayload: Record<string, unknown> = {
+  // The Firestore rules allow only form fields. Pass routing information
+  // separately to the server-side notification endpoint.
+  return deliver('contact_inquiries', {
+    fullName, email, category, message, consent: input.consent,
+    ...details,
+    ...optionalFields({ sourcePage: input.sourcePage }),
+  }, optionalFields({ originatingPage: input.originatingPage, pathwayId: input.pathwayId }));
+}
+
+export function submitJoinInterest(input: JoinInterestInput): Promise<SubmissionResult> {
+  return deliver('join_interest', {
     fullName: input.fullName.trim(),
     email: input.email.trim(),
-    discipline: input.discipline,
+    experienceSummary: input.experienceSummary.trim(),
     interestStatement: input.interestStatement.trim(),
-    consent: input.consent ?? true,
-  };
-
-  if (input.experienceSummary?.trim()) cleanPayload.experienceSummary = input.experienceSummary.trim();
-  if (input.availability?.trim()) cleanPayload.availability = input.availability.trim();
-  if (input.location?.trim()) cleanPayload.location = input.location.trim();
-  if (input.portfolioUrl?.trim()) cleanPayload.portfolioUrl = input.portfolioUrl.trim();
-
-  let referenceId = '';
-  let storageMode: 'firestore' | 'local-ledger' = 'local-ledger';
-
-  const db = getFirestoreClient();
-  if (db && import.meta.env.VITE_FIREBASE_API_KEY) {
-    try {
-      const docRef = await addDoc(collection(db, 'join_interest'), {
-        ...cleanPayload,
-        createdAt: serverTimestamp(),
-      });
-      referenceId = docRef.id;
-      storageMode = 'firestore';
-    } catch {
-      // Fall through to resilient local ledger
-    }
-  }
-
-  if (!referenceId) {
-    referenceId = saveToLocalLedger(LOCAL_JOIN_KEY, {
-      ...cleanPayload,
-      createdAt: submittedAtIso,
-    });
-    storageMode = 'local-ledger';
-  }
-
-  // Forward contributor interest to Guild Orbit channel and inbox
-  const fullMessage = [
-    input.interestStatement.trim(),
-    input.experienceSummary?.trim() ? `\n\n**Experience:**\n${input.experienceSummary.trim()}` : '',
-  ]
-    .filter(Boolean)
-    .join('');
-
-  const metadata: Record<string, unknown> = {
-    source: 'Revatya Website',
-    originatingPage: 'Join / Contributor Page',
-    discipline: input.discipline,
-    referenceId,
-  };
-
-  if (input.availability?.trim()) metadata.availability = input.availability.trim();
-  if (input.location?.trim()) metadata.location = input.location.trim();
-  if (input.portfolioUrl?.trim()) metadata.portfolioUrl = input.portfolioUrl.trim();
-
-  const guildRes = await sendGuildOrbitLead({
-    name: input.fullName.trim(),
-    email: input.email.trim(),
-    subject: `Contributor Interest: ${input.discipline}`,
-    message: fullMessage,
-    createTask: true,
-    metadata,
+    discipline: input.discipline.trim(),
+    availability: input.availability.trim(),
+    consent: input.consent,
+    ...optionalFields({ location: input.location, portfolioUrl: input.portfolioUrl }),
   });
-
-  return {
-    ok: true,
-    referenceId,
-    storageMode,
-    submittedAtIso,
-    guildOrbitSuccess: guildRes.success,
-    guildOrbitMessageId: guildRes.messageId,
-    guildOrbitTaskId: guildRes.taskId,
-  };
 }

@@ -1,147 +1,91 @@
-import React from 'react';
-import { Compass, Layers, CheckCircle2 } from 'lucide-react';
-import { CITY_DISTRICTS, HOME_CONTENT, type CityDistrict } from '../data/siteContent';
-import { GlassCard } from '../components/ui/GlassCard';
-import { AppleButton } from '../components/ui/AppleButton';
-import { InteractiveCityAtlas } from '../components/atlas/InteractiveCityAtlas';
-import { CityPerspectiveViewer } from '../components/journey/CityPerspectiveViewer';
-import { ScrollReveal } from '../components/ui/ScrollReveal';
-import { PlanetaryCardSection } from '../components/ui/PlanetaryCardSection';
+import { useRef, useState, type Touch } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
-import { HeroSection } from '../components/ui/HeroSection';
+import { HOME_CONTENT } from '../data/siteContent';
+import { DistrictExplorer } from './DistrictExplorer';
+import './orbital.css';
 
-const DistrictDossierCard: React.FC<{ district: CityDistrict }> = ({
-  district,
-}) => {
+const views = [
+  {
+    ...HOME_CONTENT.cityConcept.perspectives[2],
+    name: 'Commons',
+    description: 'Imagine a short walk home from the lab, a garden shared with neighbours and the Earth passing beneath your window.',
+  },
+  {
+    ...HOME_CONTENT.cityConcept.perspectives[0],
+    name: 'Exterior',
+    description: 'Eight districts would share a port, power and life support. Each new module could connect to the same network as the city grows.',
+  },
+  {
+    ...HOME_CONTENT.cityConcept.perspectives[1],
+    name: 'Cutaway',
+    description: 'A walkway could link homes, gardens and workspaces. Below it, crews could reach the pipes and cables that serve each deck.',
+  },
+];
+
+export function CityPage() {
+  const [activeView, setActiveView] = useState(0);
+  const touch = useRef<Touch | null>(null);
+  const move = (step: number) => setActiveView(view => (view + step + views.length) % views.length);
+
   return (
-    <GlassCard id={district.id} padding="lg" className="space-y-8 scroll-mt-28">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Bespoke District Architectural Visualization */}
-        <div className="lg:col-span-5">
-          <figure className="relative rounded-2xl overflow-hidden border border-slate-900/10 dark:border-white/[0.1] bg-[#04060A]">
-            <div className="aspect-[16/10] w-full overflow-hidden">
-              <img
-                src={district.image.src}
-                alt={district.image.alt}
-                loading="lazy"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-          </figure>
-        </div>
-
-        {/* Right: District Technical Dossier */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-3 border-b border-slate-900/[0.08] dark:border-white/[0.07] pb-5">
-            <h3 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-[#F5F5F7] tracking-tight">
-              {district.title}
-            </h3>
-
-            <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
-              {district.intendedPurpose}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {/* Key Systems */}
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                <Layers className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                <span>Candidate Subsystems</span>
-              </div>
-              <ul className="space-y-2">
-                {district.keySystems.map((sys) => (
-                  <li
-                    key={sys}
-                    className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed"
-                  >
-                    <span>{sys}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Utility Dependencies */}
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-slate-900 dark:text-[#F5F5F7]">
-                <CheckCircle2 className="w-4 h-4 text-slate-500 dark:text-[#A1A1AA]" />
-                <span>Utility Dependencies</span>
-              </div>
-              <ul className="space-y-2">
-                {district.dependencies.map((dep) => (
-                  <li
-                    key={dep}
-                    className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed"
-                  >
-                    <span>{dep}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </GlassCard>
-  );
-};
-
-export const CityPage: React.FC = () => {
-  return (
-    <div className="space-y-20 md:space-y-28 pb-16">
+    <div className="orbital">
       <PageMeta pageKey="city" />
-      {/* HERO */}
-      <HeroSection
-        eyebrow="THE CITY ARCHITECTURE"
-        headline={HOME_CONTENT.cityConcept.headline}
-        body={HOME_CONTENT.cityConcept.body}
-        actions={
-          <div className="flex flex-wrap gap-3 pt-2">
-            <AppleButton to="/city-atlas" variant="primary" icon={<Compass className="w-4 h-4" />} showArrow>
-              Launch Interactive City Atlas
-            </AppleButton>
-            <AppleButton to="/applications" variant="secondary">
-              Explore Applications
-            </AppleButton>
+      <section
+        className="orbital-gallery"
+        aria-label="City concept views"
+        aria-roledescription="carousel"
+        onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0] : null; }}
+        onTouchEnd={event => {
+          if (!touch.current) return;
+          const dx = event.changedTouches[0].clientX - touch.current.clientX;
+          const dy = event.changedTouches[0].clientY - touch.current.clientY;
+          if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.6)) move(dx < 0 ? 1 : -1);
+          touch.current = null;
+        }}
+      >
+        {views.map(({ id, src, alt }, i) => (
+          <img
+            key={id}
+            src={src}
+            alt={alt}
+            aria-hidden={activeView !== i}
+            fetchPriority={i === 0 ? 'high' : 'low'}
+            className="orbital-gallery__scene"
+          />
+        ))}
+        <div className="orbital-gallery__intro page-intro">
+          <span className="micro section-kicker">Orbital architecture</span>
+          <h1>Inside the city.</h1>
+          <p aria-live="polite"><span key={activeView}>{views[activeView].description}</span></p>
+          <div className="orbital-gallery__actions">
+            <Link className="pill" to="#districts" state={{ scrollToSection: true }}>Explore districts <ArrowDown size={18} /></Link>
+            <Link className="pill pill--line" to="/city-atlas">City atlas <ArrowUpRight size={18} /></Link>
           </div>
-        }
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
-        {/* MULTI PERSPECTIVE ARCHITECTURAL SHOWCASE */}
-        <CityPerspectiveViewer />
-
-        {/* INTERACTIVE CITY ATLAS */}
-        <ScrollReveal variant="scale-glass">
-          <InteractiveCityAtlas />
-        </ScrollReveal>
-
-        {/* 8 DISTRICTS DEEP DIVE */}
-        <section className="space-y-12">
-          <ScrollReveal variant="fade-up">
-            <div className="max-w-3xl space-y-3">
-              <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-slate-500 dark:text-[#A1A1AA]">
-                EIGHT FUNCTIONAL DISTRICTS
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#F5F5F7]">
-                District by district technical breakdown.
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-[#A1A1AA]">
-                Each district in the Revatya reference architecture serves a specialized role while sharing power, thermal loops, logistics corridors, and life support utilities.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <PlanetaryCardSection
-            variant="dossier"
-            orbitLabel="EIGHT FUNCTIONAL DISTRICTS ORBIT"
-            itemIds={CITY_DISTRICTS.map((d) => d.id)}
-          >
-            {CITY_DISTRICTS.map((district) => (
-              <DistrictDossierCard key={district.id} district={district} />
-            ))}
-          </PlanetaryCardSection>
-        </section>
-      </div>
+        </div>
+        <div
+          className="orbital-gallery__switch"
+          role="group"
+          aria-label="Concept views"
+          onKeyDown={event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            const step = event.key === 'ArrowRight' ? 1 : -1;
+            const next = (activeView + step + views.length) % views.length;
+            setActiveView(next);
+            event.currentTarget.querySelectorAll('button')[next].focus({ preventScroll: true });
+          }}
+        >
+          {views.map(({ id, name }, i) => (
+            <button type="button" key={id} aria-pressed={i === activeView} onClick={() => setActiveView(i)}>
+              <span className="orbital-kicker">0{i + 1}</span>
+              {name}
+            </button>
+          ))}
+        </div>
+      </section>
+      <DistrictExplorer />
     </div>
   );
-};
+}

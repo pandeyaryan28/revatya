@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
   name: 'Revatya',
   tagline: 'Space Technology & Orbital Infrastructure Company',
   legalName: 'Revatya',
-  defaultOgImage: 'https://revatya.com/images/hero/orbital-city-hero.webp',
+  defaultOgImage: 'https://revatya.com/images/hero/daybreak.webp',
   email: 'hello@revatya.com',
 } as const;
 
@@ -123,7 +123,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
   home: {
     title: 'Revatya · Space Technology & Orbital Infrastructure Company',
     description:
-      "Revatya is a space technology company and orbital infrastructure organization developing the engineering, architecture, and logistics for humanity's first connected space city beyond Earth.",
+      "Revatya is a space technology company exploring how homes, laboratories, industry and transport could share infrastructure in a future orbital city.",
     path: '/',
     keywords: [
       'space company',
@@ -139,10 +139,10 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'space habitats',
     ],
     schemaType: 'WebPage',
-    ogImage: '/images/hero/orbital-city-hero.webp',
+    ogImage: '/images/hero/daybreak.webp',
   },
   vision: {
-    title: 'Our Vision for Space Cities & Orbital Expansion · Revatya Space',
+    title: 'Our Vision for an Orbital City · Revatya',
     description:
       "Discover Revatya's long term ambition as a space technology initiative developing an interconnected orbital environment for sustained human habitation, scientific research, and space industry.",
     path: '/vision',
@@ -155,7 +155,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'orbital habitat company',
     ],
     schemaType: 'AboutPage',
-    ogImage: '/images/vision/vision-connected-ecosystem.webp',
+    ogImage: '/images/hero/gallery.webp',
   },
   city: {
     title: 'Orbital City Architecture & Space Systems · Revatya',
@@ -286,14 +286,14 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
     ogImage: '/images/partners/multidisciplinary-engineering-deck.webp',
   },
   join: {
-    title: 'Space Careers & Orbital Engineering Opportunities · Revatya',
+    title: 'Contribute to Orbital Research · Revatya',
     description:
       "Bring your expertise in aerospace engineering, systems design, life support, materials science, or space economics to humanity's next frontier.",
     path: '/join',
     keywords: [
-      'space startup jobs',
-      'aerospace careers',
-      'space company hiring',
+      'space research collaboration',
+      'aerospace research',
+      'engineering contributors',
       'space engineering roles',
       'work in space tech',
     ],
@@ -381,6 +381,7 @@ export const MAIN_NAVIGATION = [
   { label: 'The City', href: '/city' },
   { label: 'Applications', href: '/applications' },
   { label: 'Roadmap', href: '/roadmap' },
+  { label: 'Research', href: '/research' },
   { label: 'Partners', href: '/partners' },
 ] as const;
 
@@ -388,14 +389,14 @@ export const HOME_CONTENT = {
   hero: {
     eyebrow: "HUMANITY'S NEXT FRONTIER",
     headline: 'A city beyond Earth.',
-    body: 'Revatya is developing a vision for an orbital city that brings together human habitation, scientific discovery, advanced industry, and space logistics.',
+    body: 'Revatya is designing a city in orbit where people can live, conduct research and build new industries.',
     primaryCta: { label: 'Explore the vision', href: '/vision' },
     secondaryCta: { label: 'View the roadmap', href: '/roadmap' },
     imageCaption: 'Conceptual visualisation of a possible future orbital city.',
-    imageSrc: '/images/hero/orbital-city-hero.webp',
-    videoSrc: '/video/orbital-city-hero-loop.mp4',
+    imageSrc: '/images/hero/daybreak.webp',
+    videoSrc: '/video/revatya-in-orbit.mp4',
     imageAlt:
-      'Human eye level interior view from a refined orbital observation gallery looking out through monumental windows toward interconnected space city structures, docking infrastructure, approaching spacecraft, and Earth below.',
+      'Concept of Revatya’s orbital city at sunrise above Earth.',
   },
   thesis: {
     eyebrow: 'THE THESIS',
@@ -559,7 +560,7 @@ export const VISION_CONTENT = {
     },
     {
       number: '05',
-      title: 'Human centred design',
+      title: 'Human-centred design',
       description:
         'Treat health, comfort, privacy, community, and long duration wellbeing as engineering concerns.',
     },
@@ -570,7 +571,7 @@ export const VISION_CONTENT = {
     },
     {
       number: '07',
-      title: 'Long term responsibility',
+      title: 'Long-term responsibility',
       description:
         'Consider environmental impacts, orbital sustainability, governance, and responsible use of resources.',
     },
@@ -1833,6 +1834,11 @@ export const PARTNERS_CONTENT = {
 };
 
 export const JOIN_CONTENT = {
+  formats: [
+    'Research exchange / advisory discussions',
+    'Part time independent research / modeling',
+    'Formal academic or institutional collaboration',
+  ],
   hero: {
     eyebrow: 'INDIVIDUAL CONTRIBUTORS',
     headline: 'Bring your expertise to a difficult problem.',
