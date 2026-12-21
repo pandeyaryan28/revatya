@@ -55,8 +55,8 @@ const features = {
     label: 'Publications',
     heading: 'Research notes.',
     body: 'Our first technical briefs are in preparation. In the meantime, explore the questions, proposed designs and testing methods behind our eight research programmes.',
-    action: 'Browse research', path: '/research#programmes', image: '/images/blue-hour/design-studio.webp',
-    alt: 'Designers gather around a scale model of the orbital ring in a studio overlooking Earth.',
+    action: 'Browse research', path: '/research#programmes', image: '/images/fieldwork/research-notes.webp',
+    alt: 'An open notebook shows detailed sketches of the orbital ring alongside a scale model and drafting tools.',
   },
   updates: {
     label: 'Project updates',

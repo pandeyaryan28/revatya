@@ -31,20 +31,16 @@ export function BackgroundFilm({ menuOpen }: { menuOpen: boolean }) {
     const section = document.querySelector('.home-story, .orbital-explorer')
       ?? document.getElementById('main-content');
     if (!section || typeof IntersectionObserver !== 'function') return;
-    const hero = document.querySelector('.orbit-hero');
     let onScreen = false;
-    const check = () => setVisible(onScreen && !document.hidden && !hero?.querySelector('.film'));
+    const check = () => setVisible(onScreen && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       check();
     }, { rootMargin: '0px 0px -80px' });
     observer.observe(section);
-    const dialog = new MutationObserver(check);
-    if (hero) dialog.observe(hero, { childList: true });
     document.addEventListener('visibilitychange', check);
     return () => {
       observer.disconnect();
-      dialog.disconnect();
       document.removeEventListener('visibilitychange', check);
       setVisible(false);
     };

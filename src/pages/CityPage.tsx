@@ -20,7 +20,7 @@ const views = [
   {
     ...HOME_CONTENT.cityConcept.perspectives[1],
     name: 'Cutaway',
-    description: 'A walkway could link homes, gardens and workspaces. Below it, crews could reach the pipes and cables that serve each deck.',
+    description: 'A train could run beneath homes and gardens. On a separate deck below, crews could reach the pipes and cables that serve the neighbourhood.',
   },
 ];
 

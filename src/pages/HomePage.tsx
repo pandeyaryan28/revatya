@@ -3,15 +3,34 @@ import { ArrowRight, ArrowUpRight, Map } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
 import { OrbitHero } from '../components/OrbitHero';
-import { CITY_DISTRICTS } from '../data/siteContent';
 import './story.css';
 
 const neighbourhoods = [
-  { id: 'shared-environments', title: 'Daily life', text: 'Start the day in a private cabin, meet neighbours for breakfast and walk to work through a garden overlooking Earth.' },
-  { id: 'research', title: 'Research', text: 'A laboratory in orbit could let researchers study how crystals grow in microgravity and send samples home for comparison.' },
-  { id: 'manufacturing', title: 'Industry', text: 'A shared workshop could give teams the power, clean space and tools to try making materials that are difficult to produce on Earth.' },
-  { id: 'orbital-port', title: 'Transport', text: 'At the port, a crew could unload fresh supplies and prepare finished experiments for the next flight back to Earth.' },
-].map(item => ({ ...item, image: CITY_DISTRICTS.find(district => district.id === item.id)!.image }));
+  {
+    id: 'shared-environments', title: 'Daily life',
+    text: 'Start the day in a private cabin, meet neighbours for breakfast and walk to work through a garden overlooking Earth.',
+    src: '/images/blue-hour/cafe-terrace.webp',
+    alt: 'Neighbours walk between cafés and homes beneath the blue curve of Earth.',
+  },
+  {
+    id: 'research', title: 'Research',
+    text: 'A laboratory in orbit could let researchers study how crystals grow in microgravity and send samples home for comparison.',
+    src: '/images/fieldwork/crystal-growth.webp',
+    alt: 'A crystal specimen sits between optical instruments as scientists work at nearby benches.',
+  },
+  {
+    id: 'manufacturing', title: 'Industry',
+    text: 'A shared workshop could give teams the power, clean space and tools to try making materials that are difficult to produce on Earth.',
+    src: '/images/fieldwork/metal-printing.webp',
+    alt: 'A precision metal printer forms curved blades on a turbine wheel in an orbital workshop.',
+  },
+  {
+    id: 'orbital-port', title: 'Transport',
+    text: 'At the port, a crew could unload fresh supplies and prepare finished experiments for the next flight back to Earth.',
+    src: '/images/fieldwork/freight-shuttle.webp',
+    alt: 'A cargo crew moves supplies on a tug as a white shuttle passes the port window.',
+  },
+];
 
 function CityPreview() {
   const [index, setIndex] = useState(0);
@@ -20,8 +39,8 @@ function CityPreview() {
     <section className="city-preview" aria-label="Life in the city">
       <div className="city-photo" data-reveal="image">
         <div className="city-stills">
-          {neighbourhoods.map(({ image, id }, i) => (
-            <img key={id} data-district={id} src={image.src} alt={image.alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
+          {neighbourhoods.map(({ src, alt, id }, i) => (
+            <img key={id} data-district={id} src={src} alt={alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
           ))}
         </div>
         <Link className="atlas-label" to={`/city-atlas#${district.id}`}><Map size={17} /> View on city atlas</Link>

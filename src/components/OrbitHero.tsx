@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowRight, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { HOME_CONTENT } from '../data/siteContent';
 import './OrbitHero.css';
 
@@ -31,47 +31,15 @@ const scenes = [
   },
 ];
 
-function Film({ onDismiss }: { onDismiss: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    const element = dialog.current!;
-    element.showModal();
-    return () => element.close();
-  }, []);
-  return (
-    <dialog ref={dialog} className="film" aria-labelledby="film-title"
-      onCancel={onDismiss} onClick={event => { if (event.target === event.currentTarget) onDismiss(); }}>
-      <div className="film-screen">
-        <div className="film-bar">
-          <h2 id="film-title">Revatya <span> / </span> A city beyond Earth</h2>
-          <button type="button" onClick={onDismiss} className="round-button" aria-label="Close film"><X size={20} /></button>
-        </div>
-        {error ? <p className="film-error">The film couldn’t load. <Link to="/city">View the city gallery instead</Link></p> :
-          <video aria-label="Silent concept film of an observation deck, a docking spacecraft and the orbital city above Earth"
-            controls autoPlay playsInline src={HOME_CONTENT.hero.videoSrc} poster="/images/background/orbital-city-scroll-poster.webp"
-            onError={() => setError(true)} />}
-      </div>
-    </dialog>
-  );
-}
-
 export function OrbitHero() {
   const [current, setCurrent] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const playerButton = useRef<HTMLButtonElement>(null);
   const scene = scenes[current];
-  function dismissFilm() {
-    setPlaying(false);
-    requestAnimationFrame(() => playerButton.current?.focus({ preventScroll: true }));
-  }
   const start = useRef<{x: number, y: number} | null>(null);
   const go = (step: number) => setCurrent(index => (index + step + scenes.length) % scenes.length);
 
   return (
     <section className="orbit-hero" aria-label="Revatya’s vision" aria-roledescription="carousel"
       onKeyDown={e => {
-        if (playing) return;
         if (e.key === 'ArrowRight') go(1);
         if (e.key === 'ArrowLeft') go(-1);
       }}
@@ -80,7 +48,7 @@ export function OrbitHero() {
         start.current = { x: t.clientX, y: t.clientY };
       }}
       onTouchEnd={e => {
-        if (!start.current || playing) return;
+        if (!start.current) return;
         const t = e.changedTouches[0];
         const dx = t.clientX - start.current.x;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - start.current.y) * 1.6) go(dx > 0 ? -1 : 1);
@@ -103,9 +71,6 @@ export function OrbitHero() {
         </div>
         <div className="scene-actions">
           <Link to={scene.href} className="pill">{scene.cta} <ArrowRight size={19} /></Link>
-          <button ref={playerButton} className="play-film" onClick={() => setPlaying(true)} type="button" aria-haspopup="dialog">
-            <span><Play size={15} fill="currentColor" strokeWidth={1} /></span>Watch film
-          </button>
         </div>
       </div>
       <div className="scene-controls">
@@ -120,7 +85,6 @@ export function OrbitHero() {
           <button className="round-button" type="button" onClick={() => go(1)} aria-label="Next view"><ArrowRight size={19} /></button>
         </div>
       </div>
-      {playing && <Film onDismiss={dismissFilm} />}
     </section>
   );
 }

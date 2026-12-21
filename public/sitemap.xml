@@ -15,6 +15,21 @@
       <image:caption>A café promenade and garden terraces in the proposed orbital city.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://revatya.com/images/fieldwork/crystal-growth.webp</image:loc>
+      <image:title>Crystal Growth in Orbit</image:title>
+      <image:caption>Researchers observe crystals through optical instruments in a sealed chamber.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/fieldwork/metal-printing.webp</image:loc>
+      <image:title>Industrial Workshop</image:title>
+      <image:caption>A metal printer builds the blades of a turbine wheel.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://revatya.com/images/fieldwork/freight-shuttle.webp</image:loc>
+      <image:title>Orbital Transport</image:title>
+      <image:caption>A crew moves freight through the port as a shuttle passes outside.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://revatya.com/images/brand/revatya-logo-256.webp</image:loc>
       <image:title>Revatya Space Technology Logo</image:title>
       <image:caption>Official brand mark of Revatya, a space technology initiative developing an orbital city beyond Earth.</image:caption>
@@ -33,14 +48,14 @@
     <loc>https://revatya.com/city</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/city/orbital-city-exterior.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/ring-exterior.webp</image:loc>
       <image:title>Revatya Orbital City Exterior Architecture</image:title>
-      <image:caption>Exterior perspective of the connected orbital space city architecture.</image:caption>
+      <image:caption>The ring connects residential districts to the port and power systems at its centre.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/city/orbital-city-cutaway.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/habitat-section.webp</image:loc>
       <image:title>Orbital City Structural Section Cutaway</image:title>
-      <image:caption>Architectural section cutaway showing concentric rings and pressure volume layers.</image:caption>
+      <image:caption>A slice through the ring shows how the residential, transport and utility decks fit together.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://revatya.com/images/blue-hour/civic-gardens.webp</image:loc>
@@ -52,33 +67,33 @@
     <loc>https://revatya.com/city-atlas</loc>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/residential-walk.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/crew-quarters.webp</image:loc>
       <image:title>Habitation District - Revatya City Atlas</image:title>
-      <image:caption>A residential walkway connects homes on the habitation ring.</image:caption>
+      <image:caption>A private living space within the residential ring.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/terminal.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/port-berths.webp</image:loc>
       <image:title>Orbital Port and Logistics District</image:title>
-      <image:caption>An arched passenger terminal overlooks a docked shuttle and the curve of Earth.</image:caption>
+      <image:caption>Several spacecraft could share the port and its transfer facilities.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/science-quarter.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/physics-lab.webp</image:loc>
       <image:title>Orbital Science and Research District</image:title>
-      <image:caption>Research laboratories surround a glass experiment chamber.</image:caption>
+      <image:caption>A laboratory for observing how fluids behave in microgravity.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://revatya.com/applications</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/fibre-hall.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/fibre-draw.webp</image:loc>
       <image:title>Microgravity Manufacturing in Space</image:title>
-      <image:caption>A view along the proposed optical fibre production hall.</image:caption>
+      <image:caption>An optical fibre is drawn from heated glass and wound onto a reel.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/applications/orbital-logistics-port.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/cargo-transfer.webp</image:loc>
       <image:title>Orbital Logistics and Transportation Hub</image:title>
-      <image:caption>Space logistics operations and orbital transfer vehicle servicing.</image:caption>
+      <image:caption>A pressurised transfer route connects a cargo vehicle to the port.</image:caption>
     </image:image>
   </url>
   <url>
@@ -99,9 +114,9 @@
     <loc>https://revatya.com/research</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/botanical-lab.webp</image:loc>
-      <image:title>Botany in Orbit</image:title>
-      <image:caption>Glass growth chambers inside the orbital botanical laboratory.</image:caption>
+      <image:loc>https://revatya.com/images/fieldwork/life-science.webp</image:loc>
+      <image:title>Life Science Laboratory</image:title>
+      <image:caption>A controlled experiment explores how plants grow in orbit.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://revatya.com/images/research/rp-01-eclss-loop.webp</image:loc>
@@ -109,18 +124,18 @@
       <image:caption>Engineering schematic of closed-loop water, oxygen, and thermal recycling for orbital habitats.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/research/rp-02-radiation-shielding.webp</image:loc>
+      <image:loc>https://revatya.com/images/fieldwork/water-shield.webp</image:loc>
       <image:title>Orbital Radiation Shielding Systems</image:title>
-      <image:caption>Multi-barrier radiation protection design for long-duration human space habitation.</image:caption>
+      <image:caption>A proposed shelter uses a layer of water around the bunks as radiation shielding.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://revatya.com/insights</loc>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/blue-hour/design-studio.webp</image:loc>
-      <image:title>Orbital City Design</image:title>
-      <image:caption>A model of the orbital ring in a city planning studio above Earth.</image:caption>
+      <image:loc>https://revatya.com/images/fieldwork/research-notes.webp</image:loc>
+      <image:title>Orbital City Research Notes</image:title>
+      <image:caption>Design notes and a physical model of the orbital ring.</image:caption>
     </image:image>
   </url>
   <url>

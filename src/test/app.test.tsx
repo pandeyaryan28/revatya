@@ -30,6 +30,18 @@ function fill(name: string | RegExp, value: string) {
 beforeEach(() => { vi.resetAllMocks(); });
 
 describe('Revatya visitor journeys', () => {
+  it('keeps each hero slide free of film controls when swiping between scenes', () => {
+    open();
+    const hero = screen.getByRole('region', { name: 'Revatya’s vision' });
+    for (const name of ['Explore the vision', 'Explore the city', 'See the roadmap']) {
+      expect(within(hero).getByRole('link', { name })).toBeVisible();
+      expect(within(hero).queryByText(/watch film/i)).toBeNull();
+      expect(hero.querySelector('video, dialog, [aria-haspopup="dialog"]')).toBeNull();
+      fireEvent.touchStart(hero, { touches: [{ clientX: 220, clientY: 80 }] });
+      fireEvent.touchEnd(hero, { changedTouches: [{ clientX: 40, clientY: 80 }] });
+    }
+  });
+
   it('changes all three hero scenes with the controls and arrow keys, and wraps around', () => {
     open();
     const hero = within(screen.getByRole('region', { name: 'Revatya’s vision' }));
@@ -46,10 +58,17 @@ describe('Revatya visitor journeys', () => {
     expect(hero.getByRole('heading', { name: 'Beneath the surface.' })).toBeVisible();
   });
 
-  it('discloses a different day-in-orbit story and updates both city links', () => {
+  it('shows a distinct image for each day-in-orbit activity and updates both city links', () => {
     open();
     const preview = within(screen.getByRole('region', { name: 'Life in the city' }));
-    fireEvent.click(preview.getByRole('button', { name: /Transport/ }));
+    const scenes = new Set<string>();
+    for (const activity of [/Daily life/, /Research/, /Industry/, /Transport/]) {
+      fireEvent.click(preview.getByRole('button', { name: activity }));
+      const image = preview.getByRole('img');
+      expect(image).toHaveAccessibleName();
+      scenes.add(image.getAttribute('src')!);
+    }
+    expect(scenes.size).toBe(4);
     expect(preview.getByRole('link', { name: 'Explore this district' })).toHaveAttribute('href', '/city#orbital-port');
     expect(preview.getByRole('link', { name: 'View on city atlas' })).toHaveAttribute('href', '/city-atlas#orbital-port');
     expect(preview.getAllByRole('button', { expanded: true })).toHaveLength(1);

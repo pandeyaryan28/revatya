@@ -3,16 +3,16 @@ import { useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { APPLICATIONS_LIST, CITY_DISTRICTS, HOME_CONTENT, RESEARCH_PROGRAMMES, type CityDistrict } from '../data/siteContent';
 
-// Positions are percentages of the full, uncropped architectural rendering.
+// Percentages of the atlas's 1.36:1 crop, aligned to the ring and the docking hub.
 const locations: Record<string, [number, number]> = {
-  habitation: [77, 16],
-  'orbital-port': [85, 72],
-  research: [21, 53],
-  manufacturing: [43, 76],
-  'energy-thermal': [18, 13],
-  'life-support': [48, 34],
-  'construction-maintenance': [67, 46],
-  'shared-environments': [12, 81],
+  habitation: [70, 12],
+  'orbital-port': [56, 46],
+  research: [26, 30],
+  manufacturing: [16, 57],
+  'energy-thermal': [80, 34],
+  'life-support': [49, 79],
+  'construction-maintenance': [88, 52],
+  'shared-environments': [25, 77],
 };
 
 const guides: Record<string, string> = {

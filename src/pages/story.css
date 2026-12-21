@@ -29,9 +29,10 @@
   transition: opacity .42s .12s;
 }
 .city-photo img[aria-hidden=false] { opacity: 1; transition-delay: 0s; }
-/* Keep the experiment chamber and the docking gate visible through the scroll. */
-.city-photo [data-district="research"] { object-position: 35% center; }
-.city-photo [data-district="orbital-port"] { object-position: 70% center; }
+/* Keep the adjacent lab bench and inspection team in the tighter desktop crop. */
+.city-photo [data-district="research"] { object-position: 19% center; }
+.city-photo [data-district="manufacturing"] { object-position: 82% center; }
+.city-photo [data-district="orbital-port"] { object-position: 45% center; }
 @media (min-width: 761px) {
   .city-photo { height: 100%; max-height: 40.5vw; align-self: center; }
 }

@@ -1,26 +1,27 @@
 # Revatya concept artwork
 
-The homepage scenes and the orbital city series are concept illustrations made with OpenAI image generation and encoded as WebP. The short silent film combines existing flythrough clips from the project.
+The homepage and orbital city illustrations were made with OpenAI image generation and encoded as WebP. They depict a proposed city and fictional residents.
 
 ## The orbital city
 
-The [12 illustrations](../public/images/blue-hour) imagine how neighbourhoods could connect around the proposed ring. The interiors and their inhabitants are fictional. People in the middle distance show how each space is used. Blue light from Earth and warm pools of light from windows and workbenches connect the districts.
+The [21 new scenes](../public/images/fieldwork) show what people could do in each part of the city. The [earlier evening views](../public/images/blue-hour) supply the café walk, civic gardens, reading courtyard, design studio and observatory. Blue light from Earth and warm light from homes and workbenches connect both sets.
 
 | Scene | Where it appears |
 | --- | --- |
-| Café promenade, science quarter, glass workshops and passenger terminal | A day in orbit, district explorer, city atlas and Join |
-| Residential walkway and hydroponic gardens | District explorer and city atlas |
-| Civic gardens and residential terraces | City gallery |
-| Optical fibre production hall and public observatory | Applications and Contact |
-| Botanical laboratory | Research and Applications |
-| Reading courtyard | Vision and Human factors and habitation |
-| City design studio | Partners and Research notes |
+| Café walk, crystal growth, metal printing and a cargo tug | A day in orbit |
+| Civic gardens, the full ring and the three-deck section | City gallery |
+| Private cabin, docking piers, fluid experiments and glass production | Districts 1–4 and city atlas |
+| Solar arrays and radiators, water recycling, module assembly and shared dining | Districts 5–8 and city atlas |
+| Fibre drawing, cargo transfer and a sample glovebox | Applications 1–3 |
+| A central interchange with enclosed bridges | Vision |
+| Plant growth experiment, water shielding and a council meeting | Research |
+| Design journal and orbital sketches | Publications |
 
-These WebP files are maintained separately from the original artwork in the media generation script. At phone and desktop sizes, the main architectural feature and the people using it should both be easy to recognise.
+The homepage uses separate images from the district explorer. Keep the subject and nearby workers visible in its near-square desktop crop and wider mobile crop. The atlas uses a right-aligned crop of the exterior at a 1.36 aspect ratio. Check the marker positions against the station when changing this image.
 
 ## Background film
 
-The [silent background loop](../public/video/orbit-ambient.mp4) uses frames 75–191 of the project's orbital city exterior flythrough, also seen in the longer concept film. A slow approach and retreat form a 24-second loop at 24 frames per second. The dark overlay is applied in CSS so it can be tuned separately from the video. The homepage hero retains its own imagery and on-demand film.
+The [silent background loop](../public/video/orbit-ambient.mp4) uses frames 75–191 of the project's orbital city exterior flythrough. A slow approach and retreat form a 24-second loop at 24 frames per second. The dark overlay is applied in CSS. The homepage hero uses still images and its own navigation. The background starts when the body comes into view and respects reduced motion and data saving preferences.
 
 ## Orbital exterior
 
