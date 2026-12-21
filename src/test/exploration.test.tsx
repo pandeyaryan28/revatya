@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { ROADMAP_STAGES } from '../data/siteContent';
 import { ApplicationsPage } from '../pages/ApplicationsPage';
 import { CityAtlasPage } from '../pages/CityAtlasPage';
 import { CityPage } from '../pages/CityPage';
@@ -56,16 +57,39 @@ describe('Exploring the orbital city', () => {
     expect(districts.getByRole('button', { name: /Life Support/, pressed: true })).toBeVisible();
     fireEvent.click(districts.getByRole('button', { name: /Shared Environments/ }));
     expect(await screen.findByRole('heading', { name: 'Shared Environments' })).toBeVisible();
-    fireEvent.click(screen.getByText('Research priorities'));
-    expect(screen.getByRole('link', { name: 'Human factors and habitation' })).toHaveAttribute('href', '/research#human-factors');
+    const commons = screen.getByRole('article', { name: 'Shared Environments' });
+    expect(screen.getAllByRole('article')).toHaveLength(8);
+    expect(districts.getByRole('button', { name: /Shared Environments/, pressed: true })).toHaveAttribute('aria-controls', commons.id);
+    expect(within(commons).getByRole('link', { name: 'Human factors and habitation' })).toHaveAttribute('href', '/research#human-factors');
   });
 
-  it('opens a linked application and follows its questions into the matching research brief', async () => {
+  it('follows the reader down and back up through the city without selecting districts', async () => {
+    visit('/city');
+    const articles = screen.getAllByRole('article');
+    const picker = screen.getByRole('combobox', { name: 'Choose a district' });
+    const index = within(screen.getByRole('group', { name: 'Select a district' }));
+    // Give the jsdom articles the geometry of stacked viewport-height panels.
+    Object.defineProperty(articles[0].parentElement, 'offsetHeight', { value: 800 * articles.length });
+    let offset = 0;
+    articles.forEach((article, i) => {
+      article.getBoundingClientRect = () => new DOMRect(0, 800 * (i - offset), 600, 800);
+    });
+    for (const next of [1, 3, 7, 2, 0]) {
+      offset = next;
+      fireEvent.scroll(window);
+      const id = articles[next].id;
+      await waitFor(() => expect(picker).toHaveValue(id));
+      expect(index.getByRole('button', { pressed: true })).toHaveAttribute('aria-controls', id);
+      expect(within(document.getElementById('districts')!).getByRole('link', { name: 'City atlas' })).toHaveAttribute('href', '/city-atlas#' + id);
+    }
+  });
+
+  it('opens a linked application and goes directly to the matching research brief', async () => {
     visit('/applications#assembly-servicing');
     expect(screen.getByRole('combobox', { name: 'Jump to an application' })).toHaveValue('assembly-servicing');
     expect(screen.getByRole('link', { name: 'Next application' })).toHaveAttribute('href', '/applications#microgravity-manufacturing');
     const application = screen.getByRole('heading', { name: 'Assembly and servicing' }).closest('article')!;
-    fireEvent.click(within(application).getByText('Open questions'));
+    expect(within(application).queryByText('Open questions')).toBeNull();
     fireEvent.click(within(application).getByRole('link', { name: 'Orbital architecture and construction' }));
 
     const brief = await screen.findByRole('button', { name: /Orbital architecture and construction/, expanded: true });
@@ -90,18 +114,18 @@ describe('Exploring the orbital city', () => {
     expect(screen.queryByRole('heading', { name: 'What we know' })).not.toBeInTheDocument();
   });
 
-  it('distinguishes proposed roadmap phases from the current research and shows the selected criteria', async () => {
+  it('shows each illustrated roadmap phase in order and distinguishes current work from proposals', () => {
     visit('/roadmap#stage-02');
-    expect(screen.getByRole('link', { current: 'location' })).toHaveAccessibleName(/underwater city.*proposed/i);
-    const criteria = screen.getByText(/Operational underwater city modules/);
-    expect(criteria).not.toBeVisible();
-    fireEvent.click(screen.getByText('What would count as success?'));
-    expect(criteria).toBeVisible();
-
-    fireEvent.click(screen.getByRole('link', { name: /Foundational research/ }));
-    expect(await screen.findByRole('heading', { name: /Phase 01.*Researching/ })).toBeVisible();
-    expect(screen.getByRole('link', { current: 'location' })).toHaveAttribute('href', '/roadmap#stage-01');
-    expect(screen.getByText('Technology readiness assessment')).toBeVisible();
-    expect(criteria).not.toBeInTheDocument();
+    const nav = within(screen.getByRole('navigation', { name: 'Roadmap phases' }));
+    expect(nav.getByRole('link', { current: 'location' })).toHaveAccessibleName(/underwater city.*proposed/i);
+    expect(nav.getAllByRole('link')).toHaveLength(5);
+    expect(screen.getAllByRole('region').map(section => section.id)).toEqual(ROADMAP_STAGES.map(stage => stage.id));
+    for (const stage of ROADMAP_STAGES) {
+      expect(screen.getByAltText(stage.image.alt)).toHaveAttribute('src', stage.image.src);
+    }
+    expect(screen.queryByText('What would count as success?')).toBeNull();
+    fireEvent.click(nav.getByRole('link', { name: /Foundational research/ }));
+    expect(screen.getByText('Phase 01 · Researching')).toBeVisible();
+    expect(nav.getByRole('link', { current: 'location' })).toHaveAttribute('href', '/roadmap#stage-01');
   });
 });

@@ -11,8 +11,11 @@
 .vision-intro .display { font-size: clamp(44px,4.85vw,88px); line-height: 1.09; }
 .vision-intro .display span { color: #8998a9; }
 .vision-intro .intro-copy { max-width: 36em; margin: 34px 0 19px; }
+.city-journey { margin: 0 var(--gutter) var(--flow-space); }
+.city-journey[data-guided] { overflow-anchor: none; }
+.city-journey[data-guided]::after { content: ''; display: block; height: 120svh; }
+.city-journey[data-guided] .city-preview { position: sticky; top: var(--preview-top); }
 .city-preview {
-  margin: 0 var(--gutter) var(--flow-space);
   display: grid;
   grid-template-columns: 1.22fr 1fr;
   gap: 7.5vw;
@@ -68,6 +71,12 @@
 .choice-panel > div::after { display: block; content: ''; height: 30px; }
 .city-choice p { color: #b9c2ce; line-height: 1.6; font-size: clamp(16px,1.2vw,22px); }
 .city-choice a { display: inline-flex; align-items: center; margin-top: 24px; gap: 14px; font-size: 15px; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .city-select { padding-block: 1.25vw; }
+  .city-select .display { margin-block: 18px 28px; }
+  .city-choice button { padding: clamp(14px, 2.1svh, 23px) 0; }
+  .city-choice p { min-height: 4.8em; }
+}
 .ocean-feature, .story-hero {
   position: relative;
   isolation: isolate;

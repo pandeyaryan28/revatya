@@ -49,3 +49,13 @@ Create a very wide cinematic 16:9 photorealistic photograph from the inside of a
 [Subsea habitat](../public/images/hero/tide.webp)
 
 A majestic, photoreal underwater photograph for a cinematic widescreen 16:9 background. High-budget IMAX camera. In the right half of the frame a very detailed, plausible, near-future undersea research habitat firmly mounted on a rocky seabed beneath the deep blue ocean, a modular complex of several white titanium pressurised circular multi-level pods linked by corridors, curved hatches, tubes, external tanks, ladder rails, tidy engineering details, with beautifully glowing amber windows. A single small distant scuba diver with headlamp to the LEFT of the structure near center-right for scale. Divine shafts of sunlight stream down from the rippling sea surface at upper right through saturated blue water, striking the silvery upper surfaces of the habitat. Tiny shimmering school of fish, subtle underwater haze, some dark rock and marine plants in foreground, visual richness and depth. Mood is optimistic, quiet and awe inspiring, a scene of ocean exploration. Wide establishing shot, subject large but only right of center. Composition is critical: all the inhabited structure and all the action is on the RIGHT HALF of the frame x=55-95%, with the absolute brightest light at x=78%, y=15%. Whole left 45 percent quietly fades away into very dark, featureless navy-blue depths, almost black. Photograph with realistic maritime lighting, beautiful cobalt and navy blue color grade and subtle amber window light, sparkling particulates. Looks like an actual expedition photograph, no cartoon style, no stylisation, no text, no graphic design, no UI, no letters, no logos.
+
+## Roadmap
+
+Five original 16:9 concept illustrations generated with the built-in image generation tool and encoded as WebP. The people and facilities illustrate the proposed work.
+
+- [Foundational research](../public/images/roadmap-v2/design-research.webp) — Exploring how homes, public spaces and utilities could fit together in orbit.
+- [An underwater city](../public/images/roadmap-v2/subsea-habitat.webp) — A proposed underwater habitat for studying daily life with shared air, water and power.
+- [System prototypes](../public/images/roadmap-v2/docking-test.webp) — A docking interface prepared for tests on Earth.
+- [First orbital platform](../public/images/roadmap-v2/first-station.webp) — A first platform where crews could dock and carry out research in low Earth orbit.
+- [Expansion toward a city](../public/images/roadmap-v2/city-expansion.webp) — Connected neighbourhoods with homes, gardens, workplaces and public transport.

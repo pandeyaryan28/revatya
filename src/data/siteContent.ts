@@ -224,7 +224,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
   roadmap: {
     title: 'Space Development Roadmap & Mission Horizons · Revatya',
     description:
-      "Follow Revatya's structured development pathway from foundational aerospace research and analogs to an operational orbital city.",
+      "Explore five phases of Revatya’s vision, from research on Earth and a proposed underwater habitat to the first orbital platform and a city in space.",
     path: '/roadmap',
     keywords: [
       'space company roadmap',
@@ -233,7 +233,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'aerospace engineering roadmap',
     ],
     schemaType: 'WebPage',
-    ogImage: '/images/roadmap/stage-04-initial-orbital-node.webp',
+    ogImage: '/images/roadmap-v2/first-station.webp',
   },
   research: {
     title: 'Space Research, Microgravity & ECLSS Engineering · Revatya',
@@ -545,40 +545,38 @@ export const VISION_CONTENT = {
   principles: [
     {
       number: '01',
-      title: 'Systems before spectacle',
-      description: 'Architecture must follow operational requirements, safety, and feasibility.',
+      title: 'Safety in every neighbourhood',
+      description: 'Every home and workplace would need a clear path to shelter and a way to keep people safe if a neighbouring module lost pressure.',
     },
     {
       number: '02',
-      title: 'Evidence before claims',
-      description: 'Publish what is known, what is hypothesised, and what needs validation.',
+      title: 'Evidence for each step',
+      description: 'We distinguish what crews have already demonstrated in orbit from the ideas we still need to test.',
     },
     {
       number: '03',
-      title: 'Modularity and expansion',
-      description: 'Investigate whether infrastructure can be developed incrementally.',
+      title: 'Room to grow',
+      description: 'A new laboratory or home should be able to connect to the city while the surrounding districts stay in use.',
     },
     {
       number: '04',
-      title: 'Economic purpose',
-      description: 'Connect proposed capabilities to actual users and defensible use cases.',
+      title: 'A reason to work in orbit',
+      description: 'A workshop in orbit would need to make something useful enough to justify the cost of bringing materials and people there.',
     },
     {
       number: '05',
-      title: 'Human-centred design',
-      description:
-        'Treat health, comfort, privacy, community, and long duration wellbeing as engineering concerns.',
+      title: 'Privacy and community',
+      description: 'A quiet cabin gives someone space to rest. Shared gardens and dining rooms give neighbours a place to meet.',
     },
     {
       number: '06',
-      title: 'Collaboration',
-      description: 'The challenge crosses disciplines and organisations.',
+      title: 'Designing together',
+      description: 'A place to live in orbit needs the experience of crews, architects, scientists and engineers working together.',
     },
     {
       number: '07',
-      title: 'Long-term responsibility',
-      description:
-        'Consider environmental impacts, orbital sustainability, governance, and responsible use of resources.',
+      title: 'Caring for the orbit we share',
+      description: 'Each module needs a plan for conserving resources, avoiding debris and leaving orbit safely at the end of its life.',
     },
   ],
   whatSuccessCouldLookLike: {
@@ -1303,10 +1301,10 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     supportingEvidence:
       'Architecture and systems baseline defined in the Revatya foundational specification.',
     image: {
-      src: '/images/roadmap/stage-01-foundational-research.webp',
-      alt: 'Terrestrial aerospace systems engineering research studio with orbital habitat wireframes and ECLSS mass balance displays.',
-      caption: 'Conceptual visualisation: Phase 01 foundational systems engineering, architecture trade studies, and techno economic modelling.',
-      conditionLabel: 'PHASE 01 · TERRESTRIAL SYSTEMS SYNTHESIS',
+      src: '/images/roadmap-v2/design-research.webp',
+      alt: 'A design team studies a lit scale model of a ring-shaped city among plans and sample living quarters.',
+      caption: 'Exploring how homes, public spaces and utilities could fit together in orbit.',
+      conditionLabel: 'PHASE 01 · FOUNDATIONAL RESEARCH',
     },
   },
   {
@@ -1337,10 +1335,10 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     supportingEvidence:
       'Integrated subsea habitat engineering and closed-loop urban systems architecture.',
     image: {
-      src: '/images/roadmap/stage-02-subsea-analog.webp',
-      alt: 'Pressurized modular underwater city on the continental shelf with interconnected habitat domes, research bays, and closed-loop life support infrastructure.',
-      caption: 'Conceptual visualisation: Phase 02 developing an underwater city for closed-loop habitation and subsea urban operations.',
-      conditionLabel: 'PHASE 02 · DEVELOPING AN UNDERWATER CITY',
+      src: '/images/roadmap-v2/subsea-habitat.webp',
+      alt: 'Divers inspect a passage between underwater habitats as residents share a meal beside a growing area.',
+      caption: 'A proposed underwater habitat for studying daily life with shared air, water and power.',
+      conditionLabel: 'PHASE 02 · AN UNDERWATER CITY',
     },
   },
   {
@@ -1370,10 +1368,10 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     risksAndUnresolvedQuestions: [],
     supportingEvidence: 'Hardware-in-the-loop qualification and thermal vacuum verification.',
     image: {
-      src: '/images/roadmap/stage-03-system-prototypes.webp',
-      alt: 'Full scale metallic orbital docking ring and ECLSS utility bulkhead prototype inside a stainless steel thermal vacuum chamber.',
-      caption: 'Conceptual visualisation: Phase 03 hardware in the loop docking and utility interface qualification in a thermal vacuum chamber.',
-      conditionLabel: 'PHASE 03 · HARDWARE IN THE LOOP QUALIFICATION',
+      src: '/images/roadmap-v2/docking-test.webp',
+      alt: 'Engineers inspect a full-size docking seal in front of an open test chamber.',
+      caption: 'A docking interface prepared for tests on Earth.',
+      conditionLabel: 'PHASE 03 · SYSTEM PROTOTYPES',
     },
   },
   {
@@ -1404,10 +1402,10 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     risksAndUnresolvedQuestions: [],
     supportingEvidence: 'Minimum viable orbital core node architecture and mission integration.',
     image: {
-      src: '/images/roadmap/stage-04-initial-orbital-node.webp',
-      alt: 'Initial minimum viable orbital core module in low Earth orbit with radial berthing nodes, solar wings, and a docked spacecraft.',
-      caption: 'Conceptual visualisation: Phase 04 initial orbital platform in low Earth orbit.',
-      conditionLabel: 'PHASE 04 · INITIAL ORBITAL PLATFORM',
+      src: '/images/roadmap-v2/first-station.webp',
+      alt: 'Crew members work outside a compact cluster of solar-powered modules above Earth at dusk.',
+      caption: 'A first platform where crews could dock and carry out research in low Earth orbit.',
+      conditionLabel: 'PHASE 04 · FIRST ORBITAL PLATFORM',
     },
   },
   {
@@ -1439,10 +1437,10 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
     risksAndUnresolvedQuestions: [],
     supportingEvidence: 'Long term architectural horizon.',
     image: {
-      src: '/images/roadmap/stage-05-city-expansion.webp',
-      alt: 'Mature multi ring expandable orbital city complex in low Earth orbit above Earths cloud deck.',
-      caption: 'Conceptual visualisation: Stage 05 long horizon modular expansion into a multi district orbital city.',
-      conditionLabel: 'STAGE 05 · EXPANDABLE MULTI DISTRICT ORBITAL CITY',
+      src: '/images/roadmap-v2/city-expansion.webp',
+      alt: 'Residents walk and cycle through gardens beneath an orbital city’s curved glass roof, with Earth overhead.',
+      caption: 'Connected neighbourhoods with homes, gardens, workplaces and public transport.',
+      conditionLabel: 'PHASE 05 · EXPANSION TOWARD A CITY',
     },
   },
 ];
@@ -1483,21 +1481,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 01',
     title: 'Habitat systems and life support',
     summary:
-      'Atmosphere revitalisation, water recovery, waste processing, environmental monitoring, redundancy, maintainability, and failure response.',
+      'Clean air and drinking water for every district, even during repairs.',
     epistemicStatus: 'Research question',
     establishedBackground:
-      'International Space Station ECLSS operations have demonstrated multi year physico chemical water recovery and oxygen generation, while revealing high crew maintenance hours and spare parts dependency.',
+      'Crews on the International Space Station already recover water and generate oxygen. Keeping those systems running takes regular maintenance and spare parts.',
     researchQuestions: [
       'How can life support architectures transition from high maintenance filter replacement toward modular, automated, easily serviceable loops for larger populations?',
       'What architecture best combines centralised city scale utility processing with independent sector level emergency life support?',
       'Which continuous trace contaminant and microbial monitoring methods can detect faults before crew health is affected?',
     ],
     revatyaHypothesis:
-      'A zoned, dual tier ECLSS architecture, pairing district level survival autonomy with a central high efficiency recovery spine, may reduce per capita resupply mass while containing fault propagation.',
+      'A central plant could recycle water and air for the whole city. Each district could also keep its own emergency supply so a fault stays local.',
     conceptDesignFocus:
       'Standardised utility bulkheads carrying redundant air, potable water, greywater, and telemetry buses with automated isolation valves.',
     validationRequirements:
-      'Requires quantitative mass balance modelling, reliability block diagram analysis, and long duration closed loop hardware endurance testing.',
+      'Run a recycling system for months, track the water and air it recovers, then isolate one section and measure how long the others can keep operating.',
     image: {
       src: '/images/research/rp-01-eclss-loop.webp',
       alt: 'Close up engineering view of a dual tier closed loop ECLSS water purification and atmospheric revitalisation rack.',
@@ -1510,21 +1508,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 02',
     title: 'Radiation and human health',
     summary:
-      'Exposure management, shielding approaches, health monitoring, crew wellbeing, and the implications of long duration habitation.',
+      'A sleeping cabin that doubles as a shelter during a solar storm.',
     epistemicStatus: 'Research question',
     establishedBackground:
-      'Ionising radiation in orbit (trapped belt protons, solar particle events, and galactic cosmic rays) alongside microgravity fluid shifts, bone/muscle deconditioning, and neuro ocular changes remain primary limits on career and residential duration in space.',
+      'Radiation exposure builds up over time in orbit. Longer stays also bring changes to muscles, bones and vision.',
     researchQuestions: [
       'How can structural mass, water storage, and consumables be arranged concentrically around sleeping and high occupancy zones to reduce cumulative dose without prohibitive launch mass?',
       'What occupational and residential dose limits would govern non astronaut industrial workers or researchers in low Earth orbit?',
       'Under what duration thresholds does partial artificial gravity become mandatory rather than optional?',
     ],
     revatyaHypothesis:
-      'Integrating water tanks, propellant/feedstock reserves, and hydrogen rich polymers directly into residential sleeping walls and storm shelters can meaningfully lower effective dose in LEO.',
+      'Water tanks built into the walls around sleeping areas could help shield residents from radiation while storing water the city already needs.',
     conceptDesignFocus:
       'Multi layered hull shielding geometries, active real time dosimetry zoning, and human physiological countermeasure facilities.',
     validationRequirements:
-      'Requires radiation transport simulation (e.g., Geant4/OLTARIS) across target orbital inclinations and aerospace medicine clinical review.',
+      'Model radiation exposure for different orbits and tank layouts, then review the results with specialists in space medicine.',
     image: {
       src: '/images/fieldwork/water-shield.webp',
       alt: 'A cutaway shows tanks of water surrounding the sleeping berths of a crew shelter.',
@@ -1537,21 +1535,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 03',
     title: 'Orbital architecture and construction',
     summary:
-      'Modular interfaces, assembly, structural design, inspection, robotic assistance, maintenance, and expansion.',
+      'A city that can add a laboratory or replace a cabin while its neighbours stay connected.',
     epistemicStatus: 'Concept design',
     establishedBackground:
-      'Large orbital structures have historically been assembled from cylindrical launch fairing constrained modules using berthing mechanisms and extravehicular activity.',
+      'Crews have built space stations by joining modules small enough to fit inside a rocket. Some of that work has required spacewalks.',
     researchQuestions: [
       'What mechanical, power, thermal, and fluid interface geometries allow modules to be added, upgraded, or retired without interrupting city operations?',
       'How do expandable/inflatable structures compare against rigid metallic or in space assembled truss habitats across safety, acoustic, and outfitting metrics?',
       'How can exterior robotic crawlers and autonomous sensors perform continuous MMOD (micrometeoroid and orbital debris) hull inspection and repair?',
     ],
     revatyaHypothesis:
-      'Separating the primary structural/utility spine from replaceable pressurised habitat and industrial pods allows incremental growth and technology refresh over decades.',
+      'A permanent frame could carry power, water and cooling lines. Robotic arms could connect new modules to it or remove old ones.',
     conceptDesignFocus:
       'Central logistics and utility truss spine with radial berthing nodes and exterior robotic servicing rails.',
     validationRequirements:
-      'Requires structural dynamics modelling, docking load analysis, and hardware in the loop robotic interconnect testing.',
+      'Model the forces during docking, then use a robotic arm to join and disconnect full-size fittings under controlled conditions.',
     image: {
       src: '/images/research/rp-03-modular-coupler.webp',
       alt: 'Precision engineering view of a standardized orbital structural, high voltage power, fluid, and optical data berthing coupler.',
@@ -1564,21 +1562,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 04',
     title: 'Power and thermal systems',
     summary:
-      'Power generation, storage, distribution, thermal control, heat rejection, and resilience.',
+      'Keeping homes comfortable while a nearby factory runs a furnace.',
     epistemicStatus: 'Research question',
     establishedBackground:
-      'In vacuum, every kilowatt of electrical power consumed inside a habitat or industrial furnace eventually becomes waste heat that can only be rejected through radiative surfaces or expendable phase change media.',
+      'Equipment inside a spacecraft gives off heat. With no outside air to carry it away, a station uses radiator panels to release heat into space.',
     researchQuestions: [
       'What is the practical thermal rejection ceiling for an orbital complex supporting energy intensive manufacturing alongside human habitation?',
       'How can multi district fluid thermal loops be isolated against micrometeoroid punctures and toxic working fluid leaks?',
       'How should high voltage DC microgrids manage transient industrial loads during orbital eclipse periods?',
     ],
     revatyaHypothesis:
-      'Treating radiative heat rejection capacity, not merely solar power generation, as the primary sizing constraint for industrial districts leads to a fundamentally more realistic city layout.',
+      'The amount of heat those panels can release could determine how many workshops a district can support, even when electricity is plentiful.',
     conceptDesignFocus:
       'Dedicated thermal spine with modular deployable radiators and heat exchanger interfaces isolating internal benign water loops from external radiator fluids.',
     validationRequirements:
-      'Requires orbital thermal balance modelling across beta angles and eclipse cycles.',
+      'Model a day of workshop activity as the city moves between sunlight and shadow. Compare how different radiator layouts handle the heat.',
     image: {
       src: '/images/fieldwork/energy-wings.webp',
       alt: 'Two spacewalkers work between blue solar panels and white radiator wings lined with copper pipes.',
@@ -1591,21 +1589,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 05',
     title: 'Human factors and habitation',
     summary:
-      'Privacy, accessibility, sleep, exercise, community, psychological wellbeing, emergency procedures, and design for long duration use.',
+      'A quiet place to sleep, a room to share a meal and a clear route to safety.',
     epistemicStatus: 'Concept design',
     establishedBackground:
-      'Historical space stations and submarine/polar analog studies demonstrate that acoustic noise, visual monotony, lack of privacy, and cramped utility first interiors degrade cognitive performance and crew cohesion.',
+      'Life on space stations, submarines and at polar bases has taught us how noise, cramped quarters and little privacy can affect people working together.',
     researchQuestions: [
       'How can interior architecture establish clear spatial boundaries between concentrated work, communal dining/recreation, and private restoration?',
       'What acoustic dampening, circadian lighting, and tactile material choices pass strict flammability and off gassing certifications while feeling humane?',
       'How must emergency egress routes and pressure bulkhead hatches be arranged for intuitive navigation by non career astronauts?',
     ],
     revatyaHypothesis:
-      'Human wellbeing is a hard engineering subsystem: designing acoustic calm, private quarters, and shared observation commons from the start improves operational safety and retention.',
+      'Quiet cabins and shared spaces with views of Earth could help residents rest between shifts and stay connected to their neighbours.',
     conceptDesignFocus:
       'Human eye level interior perspectives, modular acoustic crew cabins, and shared panoramic observation spaces.',
     validationRequirements:
-      'Requires human in the loop volumetric mockups, acoustic modelling, and NASA STD 3001 / spacecraft material compliance evaluation.',
+      'Build full-size mock-ups, measure sound levels and invite people to try everyday routines and emergency routes.',
     image: {
       src: '/images/blue-hour/quiet-court.webp',
       alt: 'Residents read and talk around an olive tree in a courtyard overlooking Earth at night.',
@@ -1618,21 +1616,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 06',
     title: 'Orbital logistics and services',
     summary:
-      'Docking, cargo transfer, storage, servicing, spacecraft interfaces, and the relationship between infrastructure and transport systems.',
+      'A shared port where crews can unload supplies and send experiments home.',
     epistemicStatus: 'Research question',
     establishedBackground:
-      'Current orbital logistics rely on point to point resupply missions tailored to single stations, with high crew overhead spent unpacking and stowing cargo bags.',
+      'Much of the work of receiving supplies on a space station falls to the crew, who unpack each delivery and find a place to store it.',
     researchQuestions: [
       'How can cargo containers, fluid couplers, and robotic transfer tracks be standardised from terrestrial payload integration through orbital storage?',
       'What safe proximity operations, approach corridors, and docking schedules are required when multiple commercial vehicles visit a shared hub?',
       'Under what orbital mechanics and delta v budgets does a centralised orbital port make sense versus direct insertion to customer orbits?',
     ],
     revatyaHypothesis:
-      'Automated palletised cargo handling and standardised utility umbilicals are prerequisites for scaling an orbital facility beyond a small crew tended outpost.',
+      'Standard containers and robotic transfer rails could move cargo from a spacecraft straight into storage, leaving crews more time for other work.',
     conceptDesignFocus:
       'Dedicated orbital port district with axial/radial berthing adapters, robotic cargo airlocks, and segregated servicing bays.',
     validationRequirements:
-      'Requires astrodynamics trade studies, docking throughput queueing models, and interface standardisation alignment.',
+      'Simulate arrivals, unloading and departures for several spacecraft. Compare waiting times and the work required of the crew.',
     image: {
       src: '/images/research/rp-06-automated-cargo-handling.webp',
       alt: 'Interior view of an automated orbital logistics transfer corridor and cargo airlock with overhead robotic pallet rails.',
@@ -1645,21 +1643,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 07',
     title: 'Manufacturing and industrial applications',
     summary:
-      'Specific processes that may benefit from space based operations, customer requirements, production quality, transport, and commercial feasibility.',
+      'Testing whether making materials in orbit can improve their quality enough to justify the journey.',
     epistemicStatus: 'Revatya hypothesis',
     establishedBackground:
-      'Microgravity suppresses buoyancy driven convection and sedimentation, enabling distinct physical phenomena in crystal growth, exotic optical fibres, and tissue engineering, though few processes have yet crossed the commercial cost threshold.',
+      'In microgravity, particles settle more slowly and fluids circulate differently. These changes can affect how crystals grow and how glass fibres form.',
     researchQuestions: [
       'Which specific materials or biological products demonstrate an advantage in microgravity that cannot be replicated by terrestrial magnetic levitation, acoustic levitation, or process refinement?',
       'What is the end to end cost per kilogram including feedstock upmass, orbital power/cooling, quality assurance, and low g re entry return?',
       'When does co locating manufacturing in a crewed city outperform uncrewed free flying return capsules?',
     ],
     revatyaHypothesis:
-      'A shared orbital facility is most valuable during iterative process discovery, multi step synthesis requiring human/laboratory intervention, and in space manufacturing of components used directly in orbit.',
+      'A shared workshop could be especially useful when a process needs several rounds of testing or when crews can use the finished part in orbit.',
     conceptDesignFocus:
       'Vibration isolated industrial racks and co orbiting tended industrial platforms.',
     validationRequirements:
-      'Requires rigorous process by process techno economic analysis and blind comparative benchmarking against terrestrial state of the art.',
+      'Compare samples made in orbit and on Earth without telling the testers which is which. Include the cost of transport, power and cooling in the comparison.',
     image: {
       src: '/images/research/rp-07-microgravity-crystallisation.webp',
       alt: 'Close up engineering view inside a microgravity materials rack showing containerless laser heated alloy levitation and metrology optics.',
@@ -1672,21 +1670,21 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     code: 'RP 08',
     title: 'Economics, governance, and sustainability',
     summary:
-      'Capital requirements, operating costs, demand, regulation, safety, orbital debris, responsible resource use, and long term governance.',
+      'Who pays for shared services, who maintains them and how the city could use its orbit responsibly.',
     epistemicStatus: 'Research question',
     establishedBackground:
-      'Large scale infrastructure on Earth relies on project finance, clear property/liability regimes, shared utilities, and anchor tenants, mechanisms that remain nascent or undefined in orbit.',
+      'On Earth, large infrastructure projects often rely on long-term customers and agreements about who pays for utilities and repairs. Those arrangements are still taking shape in orbit.',
     researchQuestions: [
       'What staged capital structure and anchor tenancy model could fund incremental orbital infrastructure without relying on speculative demand?',
       'How are liability, safety certification, export controls, and jurisdictional oversight allocated across an international multi tenant orbital facility?',
       'What active debris avoidance, end of life disposal, and orbital sustainability standards must be built into the baseline architecture?',
     ],
     revatyaHypothesis:
-      'Credible orbital infrastructure must be underwritten by a disciplined 10 point validation framework that explicitly defines proceed, pause, or abandon criteria for every use case.',
+      'A city could expand in stages as operators commit to using its services and agree on responsibilities for safety, maintenance and debris.',
     conceptDesignFocus:
       '10 point techno economic validation framework and multi tenant operational governance model.',
     validationRequirements:
-      'Requires space law/regulatory review, insurance risk modelling, and bottom up cost estimation.',
+      'Compare costs with likely demand at each stage. Review insurance, liability and plans to remove retired modules from orbit.',
     image: {
       src: '/images/fieldwork/city-council.webp',
       alt: 'Delegates discuss shared resources around a scale model of the city at an orbital council meeting.',

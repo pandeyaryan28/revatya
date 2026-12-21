@@ -110,10 +110,10 @@
    Scale leaves enough room for travel without exposing the edges. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    :is(.vision-frame, .city-photo, .ocean-photo, .prospect-photo) {
+    :is(.vision-frame, .city-photo, .ocean-photo, .prospect-photo, .district-stories .orbital-district__photo, .orbital-apps__inline) {
       view-timeline-name: --photo;
     }
-    :is(.vision-frame, .ocean-photo, .prospect-photo) > img, .city-stills {
+    :is(.vision-frame, .ocean-photo, .prospect-photo, .district-stories .orbital-district__photo, .orbital-apps__inline) > img, .city-stills {
       animation: photo-pass linear both;
       animation-timeline: --photo;
     }

@@ -1,53 +1,50 @@
-import { Fragment } from 'react';
-import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
+import { useRef, type CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
 import { ROADMAP_STAGES, type RoadmapStage } from '../data/siteContent';
+import { useScrollSection } from '../hooks/useScrollSection';
 import './Exploration.css';
 
-const outlines: Record<string, { label: string; overview: string }> = {
+const outlines: Record<string, { label: string; topic: string; overview: string }> = {
   'stage-01': {
     label: 'Foundational research',
-    overview: 'Start with what a city would need. How much water could be recovered? How often would cargo need to arrive? Who would use the laboratories, and at what cost?',
+    topic: 'Research',
+    overview: 'We’re studying how a city could sustain its residents in orbit, from how much water a crew could reuse to how often cargo would need to arrive from Earth.',
   },
   'stage-02': {
     label: 'Developing an underwater city',
-    overview: 'An underwater habitat could help us test how people, equipment and shared utilities work together in isolation. Radiation, microgravity and the vacuum of space need separate tests.',
+    topic: 'Underwater city',
+    overview: 'Beneath the sea, crews could live and work in connected habitats. They would test how well shared air, water and power systems support daily life far from outside help.',
   },
   'stage-03': {
     label: 'System prototypes',
-    overview: 'Build individual systems and test them in conditions closer to space. A docking seal, for instance, must survive repeated use and extreme changes in temperature.',
+    topic: 'Prototypes',
+    overview: 'The next step would take individual parts into conditions closer to space. A docking seal, for example, has to stay airtight through repeated use and extreme temperature changes.',
   },
   'stage-04': {
-    label: 'First orbital node',
-    overview: 'Connect a small set of modules in low Earth orbit. The first platform would need to receive cargo, keep crews safe and supply power and cooling to working laboratories.',
+    label: 'First orbital platform',
+    topic: 'First platform',
+    overview: 'A small group of modules in low Earth orbit could receive its first crews and cargo. Shared power and cooling would let researchers run experiments in the adjoining laboratories.',
   },
   'stage-05': {
     label: 'Expansion toward a city',
-    overview: 'Add homes, laboratories and industrial districts as demand grows. Each new district would need to connect to existing utilities while keeping the rest of the city running.',
+    topic: 'Orbital city',
+    overview: 'As more people arrive, new districts could connect to the same utilities. Residents could walk from home to a laboratory or workshop and meet friends in a garden overlooking Earth.',
   },
 };
 
-function PhaseDetail({ phase }: { phase: RoadmapStage }) {
+function PhaseDetail({ phase, eager }: { phase: RoadmapStage; eager: boolean }) {
+  const { label, overview } = outlines[phase.id];
   return (
-    <section className="rv-phase-detail" id={phase.id + '-info'} aria-labelledby={phase.id}>
-      <div data-reveal="sequence">
-        <h2 className="micro">{phase.number} &nbsp; / &nbsp; {phase.status}</h2>
-        <p className="rv-phase-overview">{outlines[phase.id].overview}</p>
+    <section className="rv-phase-detail" id={phase.id} aria-labelledby={phase.id + '-heading'}>
+      <div className="rv-phase-photo">
+        <img src={phase.image.src} alt={phase.image.alt} loading={eager ? 'eager' : 'lazy'} />
       </div>
-      <div className="rv-phase-notes" data-reveal="follow">
-        <details open>
-          <summary>Areas of work <Plus aria-hidden="true" /></summary>
-          <ul>{phase.workstreams.map(item => <li key={item}>{item}</li>)}</ul>
-        </details>
-        <details>
-          <summary>What this phase depends on <Plus aria-hidden="true" /></summary>
-          <ul>{phase.dependencies.map(item => <li key={item}>{item}</li>)}</ul>
-        </details>
-        <details>
-          <summary>What would count as success? <Plus aria-hidden="true" /></summary>
-          <p>{phase.exitCriteria}</p>
-        </details>
+      <div data-reveal="sequence">
+        <span className="micro">{phase.number} · {phase.status}</span>
+        <h2 id={phase.id + '-heading'}>{label}</h2>
+        <p>{overview}</p>
       </div>
     </section>
   );
@@ -55,7 +52,9 @@ function PhaseDetail({ phase }: { phase: RoadmapStage }) {
 
 export function RoadmapPage() {
   const { hash } = useLocation();
-  const selected = ROADMAP_STAGES.find(phase => '#' + phase.id === hash) ?? ROADMAP_STAGES[0];
+  const gallery = useRef<HTMLDivElement>(null);
+  const initial = Math.max(0, ROADMAP_STAGES.findIndex(phase => '#' + phase.id === hash));
+  const { current } = useScrollSection(gallery, initial);
 
   return (
     <div className="rv-exploration rv-roadmap">
@@ -65,35 +64,33 @@ export function RoadmapPage() {
           <span className="micro section-kicker">Development roadmap</span>
           <h1>From Earth to&nbsp;orbit.</h1>
         </div>
-        <p>We’re researching what a city in orbit would need. Each of the four proposed phases that follow depends on evidence from the one before it.</p>
+        <p>Our research starts on Earth. The four proposed phases that follow trace a path from an underwater habitat to a city in orbit.</p>
       </header>
 
-      <div
-        className="rv-phase-gallery"
-        style={{ gridTemplateColumns: ROADMAP_STAGES.map(item => item === selected ? '2.5fr' : '1fr').join(' ') }}
-      >
-        {ROADMAP_STAGES.map(phase => {
-          const active = phase === selected;
-          return (
-            <Fragment key={phase.id}>
-              <Link
-                className="rv-phase"
-                id={phase.id}
-                to={'#' + phase.id}
-                aria-current={active ? 'location' : undefined}
-                aria-label={phase.number + ' · ' + outlines[phase.id].label + ' · ' + phase.status}
-              >
-                <img src={phase.image.src} alt="" />
-                <span className="rv-phase-top">
-                  <span className="micro">{phase.number}</span>
-                  {active ? <ArrowDown aria-hidden="true" /> : <Plus aria-hidden="true" />}
-                </span>
-                <span className="rv-phase-name">{outlines[phase.id].label}</span>
-              </Link>
-              {active && <PhaseDetail phase={phase} />}
-            </Fragment>
-          );
-        })}
+      <div className="rv-phase-journey">
+        <nav
+          aria-label="Roadmap phases"
+          className="rv-phase-index"
+          style={{ '--phase-count': ROADMAP_STAGES.length, '--current-phase': current } as CSSProperties}
+        >
+          {ROADMAP_STAGES.map((phase, index) => (
+            <Link
+              key={phase.id}
+              to={'#' + phase.id}
+              state={{ scrollToSection: true }}
+              aria-current={index === current ? 'location' : undefined}
+              aria-label={phase.number + ' · ' + outlines[phase.id].label + ' · ' + phase.status}
+            >
+              <span className="micro">{phase.number.slice(-2)}</span>
+              <span>{outlines[phase.id].topic}</span>
+            </Link>
+          ))}
+        </nav>
+        <div ref={gallery} className="rv-phase-gallery">
+          {ROADMAP_STAGES.map((phase, index) => (
+            <PhaseDetail key={phase.id} phase={phase} eager={index === initial} />
+          ))}
+        </div>
       </div>
 
       <section className="rv-field-end" data-reveal="sequence">

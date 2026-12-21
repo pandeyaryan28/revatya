@@ -175,7 +175,7 @@ describe('Company forms', () => {
     fireEvent.click(send);
     expect(screen.getAllByRole('alert')).toHaveLength(2);
     fill('Relevant experience', 'I research air filtration.');
-    fill('Specific problem or focus', 'Reduce filter maintenance time.');
+    fill('Area of interest', 'Reduce filter maintenance time.');
     fireEvent.click(send);
     expect(await screen.findByText('Thank you for introducing your work.')).toBeVisible();
     expect(submitJoinInterest).toHaveBeenCalledTimes(1);

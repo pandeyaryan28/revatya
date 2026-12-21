@@ -13,18 +13,17 @@ export function VisionPage() {
         <div className="page-intro">
           <span className="section-kicker micro">Our vision</span>
           <h1 className="display">A place to<br />call home.</h1>
-          <p className="intro-copy">Imagine finishing a shift in a lab, walking home through a garden and watching the sun rise over Earth. We want to understand what it would take to make that an ordinary day.</p>
+          <p className="intro-copy">Imagine finishing a shift in a lab, walking home through a garden and watching the sun rise over Earth. That’s the ordinary day we’re designing for.</p>
           <Link className="pill" to="/city">Explore the city <ArrowRight size={18} /></Link>
         </div>
       </section>
       <section className="story-chapter">
-        <span className="section-kicker micro" data-reveal>Why a city?</span>
+        <span className="section-kicker micro" data-reveal>Connected neighbourhoods</span>
         <div>
           <h2 className="display" data-reveal="follow">One port. Many destinations.</h2>
           <div className="chapter-copy">
-            <p data-reveal>A laboratory in space needs power, cooling, fresh supplies and a way to send samples home. So does a factory. Today, planning a mission means accounting for every one of those needs.</p>
-            <p data-reveal>What if both facilities could plug into the same network? A single port could handle arrivals. One utility system could serve many buildings. A new research team could bring its equipment and connect to the city.</p>
-            <p data-reveal>That is the idea behind Revatya. We’re studying where sharing infrastructure could save resources, where it creates risks, and how to keep one failure from affecting an entire city.</p>
+            <p data-reveal>Step off a shuttle at the port. One walkway leads to a laboratory, another to a greenhouse. Across the concourse, neighbours are meeting for breakfast.</p>
+            <p data-reveal>Behind these different destinations, the city would share power, water and cooling. A new laboratory could connect to those services and send samples back to Earth through the same port.</p>
           </div>
           <Link className="text-link" to="/applications" data-reveal>See six possible uses <ArrowRight size={18} /></Link>
         </div>
@@ -35,7 +34,7 @@ export function VisionPage() {
       <section className="story-chapter principles">
         <span className="section-kicker micro" data-reveal>Design principles</span>
         <div>
-          <h2 className="display" data-reveal="follow">How we decide.</h2>
+          <h2 className="display" data-reveal="follow">What shapes the city.</h2>
           {VISION_CONTENT.principles.map(principle => (
             <details key={principle.number} data-reveal="row">
               <summary><span className="micro">{principle.number}</span>{principle.title} <Plus size={21} /></summary>

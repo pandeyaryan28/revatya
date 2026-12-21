@@ -1,5 +1,5 @@
 .rv-exploration :is(header, section, article, a)[id] { scroll-margin-top: 18px; }
-.rv-exploration :is(p, li, dd) { color: var(--muted); line-height: 1.65; }
+.rv-exploration :is(p, dd) { color: var(--muted); line-height: 1.65; }
 .rv-exploration :is(h1, h2):not(.micro) { letter-spacing: -.055em; line-height: 1.02; }
 .rv-exploration h1 { margin-top: .25em; font-size: clamp(3.5rem, 7.2vw, 8.4rem); }
 .rv-exploration h2:not(.micro) { font-size: clamp(2.25rem, 4.2vw, 5rem); }
@@ -17,10 +17,6 @@
 .rv-exploration summary svg { width: 1.15em; height: 1.15em; flex-shrink: 0; stroke-width: 1.5; }
 .rv-exploration :is(summary, button) svg { transition: transform .3s ease; }
 .rv-exploration :is([open] summary, [aria-expanded="true"]) svg { transform: rotate(45deg); }
-.rv-exploration ul { padding-left: 1.2em; list-style: disc; }
-.rv-exploration li { padding-left: .25em; }
-.rv-exploration li + li { margin-top: .6em; }
-.rv-exploration li::marker { color: #87a3bc; font-size: .8em; }
 
 .rv-field-end {
   display: flex;
@@ -35,7 +31,7 @@
 
 .rv-field-end > div { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-/* The selected phase opens into a wider frame in the same photographic sequence. */
+/* Roadmap */
 .rv-roadmap { padding-top: clamp(9rem, 13vw, 15rem); }
 .rv-map-heading {
   display: flex;
@@ -46,92 +42,78 @@
 }
 .rv-map-heading h1 { font-size: clamp(3.5rem, 6.1vw, 7.5rem); }
 .rv-map-heading p { width: min(30vw, 28rem); font-size: clamp(1rem, 1.22vw, 1.4rem); }
-.rv-phase-gallery {
+/* Keep the timeline within the five phases so it releases before the research link. */
+.rv-phase-journey { --index-height: 62px; margin: 0 var(--gutter); }
+.rv-phase-index {
+  position: sticky;
+  top: 74px;
+  z-index: 3;
   display: grid;
-  gap: 0 3px;
-  margin: 0 var(--gutter);
-  transition: grid-template-columns .45s var(--ease);
+  grid-template-columns: repeat(var(--phase-count), minmax(0, 1fr));
+  height: var(--index-height);
+  background: var(--night);
+  border-bottom: 1px solid var(--line);
 }
-.rv-phase {
-  grid-row: 1;
-  position: relative;
-  isolation: isolate;
-  padding: clamp(1rem, 1.55vw, 2rem);
-  min-width: 0;
-  height: clamp(340px, 30vw, 580px);
-  overflow: hidden;
-  background: #15212b;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-decoration: none;
-  color: white;
-}
-.rv-phase::after,
-.rv-phase img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
-.rv-phase::after {
-  content: "";
-  background: linear-gradient(180deg, rgba(2, 6, 10, .7), transparent 30%, transparent 47%, rgba(1, 5, 9, .96));
-}
-.rv-phase img {
-  object-position: center;
-  filter: saturate(.6);
-  opacity: .65;
-  transition: opacity .45s ease, filter .45s ease;
-}
-.rv-phase:hover img,
-.rv-phase:focus-visible img,
-.rv-phase[aria-current] img { opacity: 1; filter: none; }
-.rv-phase::before {
+.rv-phase-index::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
+  bottom: -1px;
   height: 2px;
+  width: calc(100% / var(--phase-count));
   background: var(--ice);
-  transform-origin: left;
-  transform: scaleX(0);
+  transform: translateX(calc(100% * var(--current-phase)));
 }
-.rv-phase[aria-current]::before { transform: scaleX(1); }
-.rv-phase-top { display: flex; align-items: center; gap: .5rem; justify-content: space-between; }
-.rv-phase-top .micro { color: white; white-space: nowrap; letter-spacing: .08em; }
-.rv-phase-top svg { width: 19px; height: 19px; stroke-width: 1.5; }
-.rv-phase-name {
-  min-width: 0;
-  font-size: clamp(1.075rem, 1.45vw, 1.8rem);
-  line-height: 1.15;
-  letter-spacing: -.034em;
-  text-wrap: balance;
-  max-width: 16ch;
-  transition: font-size .45s var(--ease);
+.rv-phase-index a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75em;
+  font-size: clamp(.875rem, 1.08vw, 1.125rem);
+  letter-spacing: -.02em;
+  color: var(--muted);
+  outline-offset: -3px;
 }
-.rv-phase[aria-current] .rv-phase-name { font-size: clamp(1.875rem, 2.85vw, 3.875rem); }
-.rv-phase-detail {
-  grid-column: 1/-1;
-  grid-row: 2;
+.rv-phase-index .micro { color: inherit; letter-spacing: .04em; }
+.rv-phase-index a:is(:hover, :focus-visible, [aria-current]) { color: var(--white); }
+.rv-phase-index a[aria-current] .micro { color: var(--ice); }
+.rv-roadmap .rv-phase-detail[id] {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7vw;
-  padding: clamp(3rem, 5vw, 6rem) 0 var(--flow-space);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2.5rem, 4.6vw, 5.5rem) 0;
+  scroll-margin-top: var(--index-height);
 }
-.rv-phase-detail .rv-phase-overview {
-  color: var(--white);
-  font-size: clamp(1.55rem, 2.15vw, 2.75rem);
-  line-height: 1.29;
-  margin-top: 1em;
-  letter-spacing: -.035em;
-  text-wrap: pretty;
+.rv-phase-detail + .rv-phase-detail { border-top: 1px solid var(--line); }
+.rv-phase-photo { aspect-ratio: 16/9; overflow: clip; background: #101a24; }
+.rv-phase-photo img { width: 100%; height: 100%; object-fit: cover; }
+.rv-phase-detail h2:not(.micro) {
+  font-size: clamp(2rem, 3.7vw, 4.5rem);
+  margin: .4em 0;
+  overflow-wrap: anywhere;
 }
-.rv-phase-notes details { border-bottom: 1px solid var(--line); }
-.rv-phase-notes summary { padding: 1.2em .3em 1.2em 0; font-size: clamp(1.125rem, 1.42vw, 1.5rem); letter-spacing: -.025em; }
-.rv-phase-notes details:first-child summary { padding-top: 0; }
-.rv-phase-notes :is(ul, p) { padding-bottom: 1.5rem; }
+.rv-phase-detail p { max-width: 36em; font-size: clamp(1rem, 1.2vw, 1.375rem); text-wrap: pretty; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rv-phase-index::after { transition: transform .42s var(--ease); }
+  @supports (animation-timeline: view()) {
+    .rv-phase-photo { view-timeline-name: --phase-photo; }
+    .rv-phase-photo img { animation: photo-pass linear both; animation-timeline: --phase-photo; }
+  }
+}
+
+@media (max-width: 935px) {
+  .rv-roadmap .rv-phase-detail[id] { grid-template-columns: minmax(0, 1fr); gap: 1.625rem; }
+  .rv-phase-detail h2:not(.micro) { font-size: clamp(2.125rem, 7vw, 3.25rem); }
+  .rv-phase-detail p { max-width: 42em; }
+}
+
+@media (max-width: 760px) {
+  .rv-phase-journey { --index-height: 48px; }
+  .rv-phase-index { top: 66px; }
+  .rv-phase-index a > span:last-child { display: none; }
+  .rv-phase-index .micro { font-size: .85rem; }
+}
 
 /* Research index and briefs */
 .rv-research-heading {
@@ -252,10 +234,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rv-study-brief, .rv-phase-detail { animation: rv-panel-in .32s var(--ease); }
-  .rv-phase::before { transition: transform .38s var(--ease); }
-  .rv-phase-top svg { transition: transform .25s var(--ease); }
-  .rv-phase:not([aria-current]):is(:hover, :focus-visible) svg { transform: rotate(90deg); }
+  .rv-study-brief { animation: rv-panel-in .32s var(--ease); }
   .rv-study-filter select { transition: border-color .2s ease; }
   :is(.rv-study-filter, .orbital-picker) svg { transition: transform .22s var(--ease); }
   :is(.rv-study-filter, .orbital-picker) select:open + svg { transform: translateY(-50%) rotate(180deg); }
@@ -274,22 +253,12 @@
 @media (max-width: 1050px) {
   .rv-map-heading { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .rv-map-heading p { width: min(100%, 37rem); }
-  .rv-phase { height: 290px; padding: 1rem .75rem; }
   .rv-study-key dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rv-study-trigger { grid-template-columns: auto 6rem 1fr 9.5rem auto; gap: 1.25rem; }
 }
 
 @media (max-width: 935px) {
-  .rv-phase-gallery { display: flex; flex-direction: column; gap: 4px; }
-  .rv-phase { height: 110px; padding: 1rem 1.35rem; }
-  .rv-phase::after { background: linear-gradient(90deg, rgba(2,6,10,.88), rgba(2,6,10,.08) 80%, rgba(2,6,10,.42)); }
-  .rv-phase[aria-current] { height: clamp(205px, 47vw, 320px); }
-  .rv-phase[aria-current]::after { background: linear-gradient(180deg, rgba(2,6,10,.6), transparent 40%, rgba(2,6,10,.88)); }
-  .rv-phase-name { font-size: 1.36rem; max-width: none; }
-  .rv-phase[aria-current] .rv-phase-name { max-width: min(16ch, 100%); }
-  .rv-phase-detail { padding: 2.5rem 0 3.5rem; }
-  .rv-phase-detail, .rv-study-brief, .rv-prospect { grid-template-columns: 1fr; gap: 2.5rem; }
-  .rv-roadmap .rv-field-end { margin-top: 3.75rem; }
+  .rv-study-brief, .rv-prospect { grid-template-columns: 1fr; gap: 2.5rem; }
   .rv-study-trigger { grid-template-columns: 5.25rem 1fr auto; gap: .5rem 1rem; }
   .rv-study-trigger img, .rv-study-trigger svg { grid-row: 1 / 3; }
   .rv-study-trigger svg { grid-column: 3; }
@@ -327,8 +296,4 @@
   .rv-study-name { font-size: clamp(1rem, 4.5vw, 1.4rem); }
   .rv-study-status { font-size: .84rem; }
   .rv-prospect { gap: 1.8rem; }
-}
-
-@media (prefers-reduced-motion: reduce), (max-width: 935px) {
-  .rv-phase-gallery, .rv-phase-name { transition-property: none; }
 }

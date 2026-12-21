@@ -174,7 +174,7 @@
   align-items: center;
   text-align: left;
   width: 100%;
-  min-height: clamp(60px, 7.7svh, 86px);
+  min-height: clamp(44px, 8svh, 86px);
   gap: 1em;
   border-bottom: var(--orbital-rule);
   font-size: clamp(19px, 1.58vw, 30px);
@@ -216,9 +216,9 @@
 .orbital-district__image[data-pending=true]:nth-child(2) { opacity: 0; }
 .orbital-district__image[data-pending=false]:nth-child(2) { animation: district-photo .52s var(--ease); }
 .orbital-district__intro { margin: 30px 0; }
-.orbital-district__intro > * { animation: district-text .38s var(--ease) backwards; }
-.orbital-district__intro h2 { animation-delay: 35ms; }
-.orbital-district__intro p { animation-delay: 65ms; }
+.orbital-explorer--map .orbital-district__intro > * { animation: district-text .38s var(--ease) backwards; }
+.orbital-explorer--map .orbital-district__intro h2 { animation-delay: 35ms; }
+.orbital-explorer--map .orbital-district__intro p { animation-delay: 65ms; }
 @keyframes district-photo {
   from { opacity: 0; transform: scale(1.035); }
   to { opacity: 1; transform: none; }
@@ -253,11 +253,17 @@
   font-size: clamp(15px, 1.12vw, 18px);
   line-height: 1.55;
 }
-.orbital-notes :is(li + li, p + ul) { margin-top: .6em; }
+.orbital-notes li + li { margin-top: .6em; }
 .orbital-notes li::marker { font-size: .8em; color: #7f99ae; }
-.orbital-notes h3 { margin: 10px 0 12px; }
-.orbital-notes ul + h3 { margin-top: 24px; }
-.orbital-notes ul + .orbital-text-link { margin-top: 20px; }
+
+.district-stories .orbital-district { scroll-margin-top: 28px; }
+.district-stories .orbital-district:not(:last-child) { padding-bottom: clamp(66px, 10svh, 130px); }
+.district-stories .orbital-district__intro { margin-bottom: 0; }
+.orbital-district__intro .orbital-text-link { margin-top: 22px; width: fit-content; }
+@media (max-height: 550px) and (min-width: 781px) {
+  .orbital-index { display: none; }
+  .orbital-explorer__nav .orbital-picker { display: block; }
+}
 
 .orbital-explorer--map .orbital-explorer__grid {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
@@ -396,6 +402,14 @@
   .orbital-explorer__intro .pill { align-self: flex-end; min-height: 40px; height: 40px; padding-inline: 15px; }
   .orbital-explorer .orbital-explorer__grid, .orbital-apps__body { display: block; scroll-margin-top: 14px; }
   .orbital-explorer__nav, .orbital-apps__visual { position: static; }
+  .orbital-explorer:not(.orbital-explorer--map) .orbital-explorer__nav {
+    position: sticky;
+    top: 74px;
+    z-index: 2;
+    background: var(--night);
+    box-shadow: 0 8px 16px -10px #000;
+  }
+  .district-stories .orbital-district { scroll-margin-top: 65px; }
   .orbital-index, .orbital-apps__viewer, .orbital-map__image button span + span { display: none; }
   .orbital-picker { display: block; margin-bottom: 20px; }
   .orbital-district__intro { margin: 24px 0; }
@@ -405,7 +419,8 @@
   .orbital-apps__intro h1 { font-size: clamp(50px, 11vw, 78px); }
   .orbital-apps__intro p { width: 100%; font-size: 17px; margin-top: 18px; }
   .orbital-apps__visual .orbital-picker { border-top: var(--orbital-rule); }
-  .orbital-apps__reader .orbital-apps__inline { display: block; margin-bottom: 28px; aspect-ratio: 16/10; }
+  .orbital-apps__reader .orbital-apps__inline { display: block; margin-bottom: 28px; aspect-ratio: 16/10; overflow: clip; }
+  .orbital-apps__inline img { height: 100%; }
   .orbital-apps__reader article { min-height: 0; padding-bottom: 72px; scroll-margin-top: 14px; }
   .orbital-apps__reader article:last-child { min-height: 0; }
 }
@@ -416,4 +431,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .orbital *, .orbital *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 760px) {
+  .orbital-explorer:not(.orbital-explorer--map) .orbital-explorer__nav { top: 66px; }
 }

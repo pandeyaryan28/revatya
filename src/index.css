@@ -145,6 +145,7 @@ summary { cursor: pointer; }
   :root { --nav-height: 80px; --gutter: 5.6vw; }
   .masthead, .masthead.is-scrolled { display: flex; justify-content: space-between; padding: 0 var(--gutter); backdrop-filter: none; }
   .mast-nav { display: none; }
+  .masthead.is-scrolled { background: var(--night); }
   .masthead.is-open { background: var(--night); height: var(--nav-height); }
   .is-open .mast-nav { display: flex; flex-direction: column; overflow-y: auto; position: fixed; inset: var(--nav-height) 0 0; padding: 24px var(--gutter) 64px; background: var(--night); gap: 0; align-items: stretch; }
   .is-open .mast-nav a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); font-size: clamp(23px,4.9vw,38px); letter-spacing: -.035em; font-weight: 390; }

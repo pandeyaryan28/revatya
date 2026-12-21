@@ -62,7 +62,7 @@ const features = {
     label: 'Project updates',
     heading: 'Where we are.',
     body: 'Revatya is in its first phase of research. We’re studying what an orbital city would need, from the water each resident uses to the cost of delivering supplies. We’ll share milestones here as the work progresses.',
-    action: 'See the current phase', path: '/roadmap#stage-01', image: '/images/roadmap/stage-01-foundational-research.webp',
+    action: 'See the current phase', path: '/roadmap#stage-01', image: '/images/roadmap-v2/design-research.webp',
   },
   missing: {
     label: 'Error 404',

@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, ChevronDown, List, Map, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, List, Map } from 'lucide-react';
 import { useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { APPLICATIONS_LIST, CITY_DISTRICTS, HOME_CONTENT, RESEARCH_PROGRAMMES, type CityDistrict } from '../data/siteContent';
+import { useScrollSection } from '../hooks/useScrollSection';
+import { CITY_DISTRICTS, HOME_CONTENT, RESEARCH_PROGRAMMES, type CityDistrict } from '../data/siteContent';
 
 // Percentages of the atlas's 1.36:1 crop, aligned to the ring and the docking hub.
 const locations: Record<string, [number, number]> = {
@@ -26,30 +27,27 @@ const guides: Record<string, string> = {
   'shared-environments': 'A place to eat together, exercise or simply watch Earth could give residents a break from work and help them stay connected during long stays.',
 };
 
-function DistrictNotes({ district }: { district: CityDistrict }) {
-  const application = APPLICATIONS_LIST.find(item => item.id === district.relatedApplicationId);
-  const related = RESEARCH_PROGRAMMES.filter(item => district.relatedResearchIds.includes(item.id));
+function DistrictStory({ index, map = false }: { index: number; map?: boolean }) {
+  const district = CITY_DISTRICTS[index];
+  const research = RESEARCH_PROGRAMMES.find(item => item.id === district.relatedResearchIds[0]);
 
   return (
     <>
-      <details className="orbital-notes">
-        <summary>Systems and dependencies <Plus size={19} /></summary>
-        <h3 className="orbital-kicker">Proposed systems</h3>
-        <ul>{district.keySystems.map(item => <li key={item}>{item}</li>)}</ul>
-        <h3 className="orbital-kicker">Shared infrastructure</h3>
-        <ul>{district.dependencies.map(item => <li key={item}>{item}</li>)}</ul>
-      </details>
-      <details className="orbital-notes">
-        <summary>Who it could serve <Plus size={19} /></summary>
-        <p>{district.potentialCommercialRole}</p>
-        <ul>{district.potentialUsers.map(item => <li key={item}>{item}</li>)}</ul>
-        {application && <Link className="orbital-text-link" to={`/applications#${application.id}`}>{application.cardLinkLabel} <ArrowUpRight size={17} /></Link>}
-      </details>
-      <details className="orbital-notes">
-        <summary>Research priorities <Plus size={19} /></summary>
-        <ul>{district.engineeringQuestions.map(item => <li key={item}>{item}</li>)}</ul>
-        {related.map(item => <Link className="orbital-text-link" key={item.id} to={`/research#${item.id}`}>{item.title} <ArrowUpRight size={17} /></Link>)}
-      </details>
+      {map ? <DistrictPhoto image={district.image} /> : (
+        <div className="orbital-district__photo">
+          <img className="orbital-district__image" src={district.image.src} alt={district.image.alt} loading="lazy" />
+        </div>
+      )}
+      <div className="orbital-district__intro" key={district.id} data-reveal={map ? undefined : 'sequence'}>
+        <span className="orbital-kicker">District 0{index + 1} / 08</span>
+        <h2 id={district.id + '-heading'}>{district.shortTitle}</h2>
+        <p>{guides[district.id]}</p>
+        {research && (
+          <Link className="orbital-text-link" to={`/research#${research.id}`}>
+            {research.title} <ArrowUpRight size={17} />
+          </Link>
+        )}
+      </div>
     </>
   );
 }
@@ -111,9 +109,16 @@ export function DistrictExplorer({ map = false }: { map?: boolean }) {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const panel = useRef<HTMLElement>(null);
-  const selected = Math.max(0, CITY_DISTRICTS.findIndex(district => district.id === hash.slice(1)));
+  const stories = useRef<HTMLDivElement>(null);
+  const initial = Math.max(0, CITY_DISTRICTS.findIndex(district => district.id === hash.slice(1)));
+  const { current: visible } = useScrollSection(stories, initial);
+  const selected = map ? initial : visible;
   const district = CITY_DISTRICTS[selected];
   const select = (id: string) => {
+    if (!map) {
+      navigate('#' + id, { state: { scrollToSection: true } });
+      return;
+    }
     const top = panel.current?.getBoundingClientRect().top ?? 0;
     const preserveDistrictView = top >= 74 && top < window.innerHeight * .72;
     navigate(`#${id}`, { replace: true, state: { preserveDistrictView } });
@@ -131,7 +136,7 @@ export function DistrictExplorer({ map = false }: { map?: boolean }) {
           {map ? <><List size={18} /> District list</> : <><Map size={18} /> City atlas</>}
         </Link>
       </div>
-      <div id={district.id} className="orbital-explorer__grid">
+      <div id={map ? district.id : undefined} className="orbital-explorer__grid">
         <div className="orbital-explorer__nav">
           {map ? (
             <DistrictMap active={district.id} select={select} />
@@ -143,7 +148,7 @@ export function DistrictExplorer({ map = false }: { map?: boolean }) {
                   type="button"
                   style={{ '--district-order': i } as CSSProperties}
                   aria-pressed={i === selected}
-                  aria-controls="district-info"
+                  aria-controls={id}
                   onClick={() => select(id)}
                 >
                   <span className="orbital-kicker">0{i + 1}</span>
@@ -162,17 +167,19 @@ export function DistrictExplorer({ map = false }: { map?: boolean }) {
             <ChevronDown aria-hidden="true" size={18} />
           </div>
         </div>
-        <article id="district-info" className="orbital-district" ref={panel}>
-          <div aria-live="polite">
-            <DistrictPhoto image={district.image} />
-            <div className="orbital-district__intro" key={district.id}>
-              <span className="orbital-kicker">District 0{selected + 1} / 08</span>
-              <h2>{district.shortTitle}</h2>
-              <p>{guides[district.id]}</p>
-            </div>
+        {map ? (
+          <article id="district-info" className="orbital-district" ref={panel} aria-live="polite">
+            <DistrictStory index={selected} map />
+          </article>
+        ) : (
+          <div className="district-stories" ref={stories}>
+            {CITY_DISTRICTS.map(({ id }, index) => (
+              <article key={id} id={id} className="orbital-district" aria-labelledby={id + '-heading'}>
+                <DistrictStory index={index} />
+              </article>
+            ))}
           </div>
-          <DistrictNotes key={district.id} district={district} />
-        </article>
+        )}
       </div>
       <Link className="orbital-next" data-reveal to="/applications">Life and work in orbit <ArrowUpRight strokeWidth={1.3} /></Link>
     </section>

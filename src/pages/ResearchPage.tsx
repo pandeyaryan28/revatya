@@ -11,8 +11,9 @@ import {
 } from '../data/siteContent';
 import './Exploration.css';
 
-const statusFilters = RESEARCH_STATUS_FRAMEWORK.map(({ status }) => ({
+const statusFilters = RESEARCH_STATUS_FRAMEWORK.map(({ status, description }) => ({
   status,
+  description,
   count: RESEARCH_PROGRAMMES.filter(programme => programme.epistemicStatus === status).length,
 })).filter(item => item.count);
 
@@ -27,12 +28,8 @@ function ResearchBrief({ programme }: { programme: ResearchProgramme }) {
       <div className="rv-study-findings">
         <h4>What we know</h4>
         <p>{programme.establishedBackground}</p>
-        <h4>Open questions</h4>
-        <ul>{programme.researchQuestions.map(question => <li key={question}>{question}</li>)}</ul>
-        <h4>Revatya’s hypothesis</h4>
+        <h4>What we’re exploring</h4>
         <p>{programme.revatyaHypothesis}</p>
-        <h4>Proposed design</h4>
-        <p>{programme.conceptDesignFocus}</p>
         <h4>How to test it</h4>
         <p>{programme.validationRequirements}</p>
       </div>
@@ -95,7 +92,7 @@ function ResearchIndex({ initialId }: { initialId: string }) {
       <details className="rv-study-key">
         <summary>What do the research labels mean? <Plus aria-hidden="true" /></summary>
         <dl>
-          {RESEARCH_STATUS_FRAMEWORK.map(item => (
+          {statusFilters.map(item => (
             <div key={item.status}>
               <dt>{item.status}</dt>
               <dd>{item.description}</dd>
@@ -118,7 +115,7 @@ export function ResearchPage() {
         <div className="page-intro">
           <span className="micro section-kicker">Research</span>
           <h1>The science of<br />living in orbit.</h1>
-          <p>How would we keep the air clean, shield people from radiation and make a habitat feel like home? Explore the questions behind Revatya’s city concept.</p>
+          <p>Our research spans the air people would breathe, the walls that could shield them from radiation and the spaces they would call home.</p>
         </div>
       </header>
 
@@ -129,9 +126,9 @@ export function ResearchPage() {
           <img src={image.src} alt={image.alt} loading="lazy" />
         </div>
         <div data-reveal="sequence">
-          <span className="micro">Long-term research question</span>
+          <span className="micro">Looking ahead</span>
           <h2>Could asteroids supply the city?</h2>
-          <p>One day, robotic spacecraft could collect material for shielding or fuel. For now, our research asks whether a city could support laboratories, manufacturing and cargo operations using supplies from Earth alone.</p>
+          <p>One day, robotic spacecraft could collect material for shielding or fuel. For now, our designs assume that supplies would come from Earth.</p>
         </div>
       </section>
       <section className="rv-field-end" data-reveal="sequence">

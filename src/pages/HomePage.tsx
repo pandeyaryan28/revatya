@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Map } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/seo/PageMeta';
@@ -35,40 +35,109 @@ const neighbourhoods = [
 function CityPreview() {
   const [index, setIndex] = useState(0);
   const district = neighbourhoods[index];
+  const journey = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLElement>(null);
+
+  // Use the native sticky travel only when the entire preview fits below the header.
+  // On shorter screens the same four choices work as an ordinary accordion.
+  useEffect(() => {
+    const track = journey.current;
+    const panel = preview.current;
+    if (!track || !panel) return;
+    const eligible = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    let step = -1;
+    let inset = 0;
+    const update = () => {
+      frame = 0;
+      const travel = track.offsetHeight - panel.offsetHeight;
+      if (travel <= 0) return;
+      const distance = inset - track.getBoundingClientRect().top;
+      const next = Math.round((neighbourhoods.length - 1) * Math.min(1, Math.max(0, distance / travel)));
+      // An explicit choice stays selected until scrolling crosses a scene boundary.
+      if (step !== next) {
+        step = next;
+        setIndex(next);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const measure = () => {
+      const spare = window.innerHeight - panel.offsetHeight;
+      const enabled = eligible.matches && spare >= 115;
+      track.toggleAttribute('data-guided', enabled);
+      inset = Math.round((spare + 76) / 2);
+      panel.style.setProperty('--preview-top', inset + 'px');
+      window.removeEventListener('scroll', schedule);
+      if (enabled) {
+        window.addEventListener('scroll', schedule, { passive: true });
+        schedule();
+      }
+    };
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    observer?.observe(panel);
+    eligible.addEventListener('change', measure);
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer?.disconnect();
+      eligible.removeEventListener('change', measure);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function choose(next: number) {
+    setIndex(next);
+    const track = journey.current;
+    const panel = preview.current;
+    if (!track?.hasAttribute('data-guided') || !panel) return;
+    const inset = parseFloat(getComputedStyle(panel).top);
+    // Within the pinned view we can align the scroll position without moving the panel.
+    if (Math.abs(panel.getBoundingClientRect().top - inset) < 1) {
+      const travel = track.offsetHeight - panel.offsetHeight;
+      window.scrollBy({ top: track.getBoundingClientRect().top - inset + next * travel / (neighbourhoods.length - 1), behavior: 'instant' });
+    }
+  }
+
   return (
-    <section className="city-preview" aria-label="Life in the city">
-      <div className="city-photo" data-reveal="image">
-        <div className="city-stills">
-          {neighbourhoods.map(({ src, alt, id }, i) => (
-            <img key={id} data-district={id} src={src} alt={alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
-          ))}
+    <div className="city-journey" ref={journey}>
+      <section className="city-preview" ref={preview} aria-label="Life in the city">
+        <div className="city-photo" data-reveal="image">
+          <div className="city-stills">
+            {neighbourhoods.map(({ src, alt, id }, i) => (
+              <img key={id} data-district={id} src={src} alt={alt} aria-hidden={i !== index} loading="lazy" fetchPriority="low" />
+            ))}
+          </div>
+          <Link className="atlas-label" to={`/city-atlas#${district.id}`}><Map size={17} /> View on city atlas</Link>
         </div>
-        <Link className="atlas-label" to={`/city-atlas#${district.id}`}><Map size={17} /> View on city atlas</Link>
-      </div>
-      <div className="city-select">
-        <span className="micro section-kicker" data-reveal>The city</span>
-        <h2 className="display" data-reveal="follow">A day in orbit.</h2>
-        <div className="city-choices">
-          {neighbourhoods.map(({ title, id, text }, i) => (
-            <div className="city-choice" key={id} data-reveal="row">
-              <h3>
-                <button type="button" onClick={() => setIndex(i)} aria-expanded={i === index}
-                  aria-disabled={i === index} aria-controls={'scene-' + id}>
-                  <span className="micro">0{i + 1}</span>{title}
-                  <span className="choice-icon" aria-hidden="true" />
-                </button>
-              </h3>
-              <div className="choice-panel" id={'scene-' + id} aria-hidden={i !== index} inert={i !== index}>
-                <div>
-                  <p>{text}</p>
-                  <Link to={`/city#${id}`}>Explore this district <ArrowUpRight size={16} /></Link>
+        <div className="city-select">
+          <span className="micro section-kicker" data-reveal>The city</span>
+          <h2 className="display" data-reveal="follow">A day in orbit.</h2>
+          <div className="city-choices">
+            {neighbourhoods.map(({ title, id, text }, i) => (
+              <div className="city-choice" key={id} data-reveal="row">
+                <h3>
+                  <button type="button" onClick={() => choose(i)} aria-expanded={i === index}
+                    aria-disabled={i === index} aria-controls={'scene-' + id}>
+                    <span className="micro">0{i + 1}</span>{title}
+                    <span className="choice-icon" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div className="choice-panel" id={'scene-' + id} aria-hidden={i !== index} inert={i !== index}>
+                  <div>
+                    <p>{text}</p>
+                    <Link to={`/city#${id}`}>Explore this district <ArrowUpRight size={16} /></Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -94,7 +163,7 @@ export function HomePage() {
           <div data-reveal="sequence">
             <span className="micro section-kicker">The roadmap</span>
             <h2 className="display">Before orbit,<br />the ocean.</h2>
-            <p className="intro-copy">How do you keep air fresh and water clean for months in a sealed habitat? We’re studying whether an underwater research site could help us test those systems here on Earth.</p>
+            <p className="intro-copy">An underwater habitat could let a crew spend months testing how to keep air fresh and reuse water while living together far from outside help.</p>
             <Link className="pill" to="/roadmap">View the roadmap <ArrowRight size={18} /></Link>
           </div>
         </section>
