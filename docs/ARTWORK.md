@@ -4,19 +4,23 @@ The homepage scenes and the orbital city series are concept illustrations made w
 
 ## The orbital city
 
-The [12 illustrations](../public/images/orbital-city) imagine how entire neighbourhoods could connect around the proposed ring. The interiors and their inhabitants are fictional. Elevated viewpoints show paths between buildings, with distant people giving a sense of scale. Planted terraces, warm materials and glimpses of Earth connect the different districts.
+The [12 illustrations](../public/images/blue-hour) imagine how neighbourhoods could connect around the proposed ring. The interiors and their inhabitants are fictional. People in the middle distance show how each space is used. Blue light from Earth and warm pools of light from windows and workbenches connect the districts.
 
 | Scene | Where it appears |
 | --- | --- |
-| Café promenade, science quarter, glass workshops and passenger terminal | A day in orbit, district explorer and city atlas |
+| Café promenade, science quarter, glass workshops and passenger terminal | A day in orbit, district explorer, city atlas and Join |
 | Residential walkway and hydroponic gardens | District explorer and city atlas |
 | Civic gardens and residential terraces | City gallery |
-| Optical fibre production hall and public observatory | Applications |
+| Optical fibre production hall and public observatory | Applications and Contact |
 | Botanical laboratory | Research and Applications |
-| Reading courtyard | Human factors and habitation |
-| City design studio | Research notes |
+| Reading courtyard | Vision and Human factors and habitation |
+| City design studio | Partners and Research notes |
 
-These WebP files are maintained separately from the original artwork in the media generation script. Check both narrow and wide crops for the Earth’s horizon, the main architectural feature and signs of activity in the distance.
+These WebP files are maintained separately from the original artwork in the media generation script. At phone and desktop sizes, the main architectural feature and the people using it should both be easy to recognise.
+
+## Background film
+
+The [silent background loop](../public/video/orbit-ambient.mp4) uses frames 75–191 of the project's orbital city exterior flythrough, also seen in the longer concept film. A slow approach and retreat form a 24-second loop at 24 frames per second. The dark overlay is applied in CSS so it can be tuned separately from the video. The homepage hero retains its own imagery and on-demand film.
 
 ## Orbital exterior
 

@@ -154,7 +154,7 @@
 .rv-research-heading::after {
   content: "";
   background: linear-gradient(90deg, #05090f, rgba(5, 9, 15, .76) 23%, rgba(5, 9, 15, .06) 74%),
-    linear-gradient(#05090fa8, transparent 42%, rgba(5, 9, 15, .33) 78%, #05090f);
+    linear-gradient(#05090fa8, transparent 42%, rgba(5, 9, 15, .12) 78%, #05090f);
 }
 .rv-research-heading p {
   color: #d2dae4;
@@ -162,7 +162,10 @@
   width: min(29em, 41vw);
   font-size: clamp(1.02rem, 1.35vw, 1.4rem);
 }
-.rv-study-index { padding: 0 var(--gutter); margin-top: clamp(3.5rem, 5.5vw, 7rem); }
+.rv-study-index {
+  padding: clamp(3.5rem, 5.5vw, 7rem) var(--gutter) 0;
+  background: linear-gradient(var(--night), transparent 10rem);
+}
 .rv-study-bar {
   display: flex;
   align-items: center;
@@ -307,9 +310,14 @@
   .rv-exploration h1 { font-size: clamp(3rem, 12vw, 4.5rem); }
   .rv-map-heading h1 { max-width: 10ch; }
   .rv-research-heading { min-height: 600px; align-items: flex-end; padding: 17rem var(--gutter) 1rem; }
-  .rv-research-heading img { height: 70%; object-position: 70% center; }
+  .rv-research-heading h1 { font-size: min(13vw, 4.5rem); }
+  .rv-research-heading img {
+    height: 56%;
+    object-position: 70% center;
+    mask-image: linear-gradient(black 76%, transparent);
+  }
   .rv-research-heading::after {
-    background: linear-gradient(180deg, rgba(5,9,15,.78), transparent 25%, rgba(5,9,15,.6) 45%, #05090f 70%);
+    background: linear-gradient(180deg, rgba(5,9,15,.78), transparent 24%, transparent 37%, var(--night) 56%);
   }
   .rv-research-heading p { width: auto; }
   .rv-study-key dl { grid-template-columns: 1fr; gap: 1.25rem; }

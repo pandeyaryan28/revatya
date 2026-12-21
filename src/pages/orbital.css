@@ -3,7 +3,6 @@
   --orbital-copy: #b7c1cb;
   --orbital-accent: #b8dcf7;
   --orbital-gap: clamp(44px, 6vw, 132px);
-  background: #05090f;
   color: #f7f9fc;
 }
 .orbital :is(h1, h2, h3, p, ul) { margin: 0; }
@@ -56,6 +55,7 @@
 /* Three architectural perspectives */
 .orbital-gallery {
   position: relative;
+  background: var(--night);
   isolation: isolate;
   display: flex;
   flex-direction: column;
@@ -76,15 +76,16 @@
 /* Frame the span from the Earth's horizon to the garden paths on narrow screens. */
 @media (max-aspect-ratio: 5/4) {
   .orbital-gallery__scene[data-view="commons"] {
-    height: min(76%, 137vw);
-    mask-image: linear-gradient(black 60%, transparent);
+    height: min(61%, 103vw);
+    object-position: 68% center;
+    mask-image: linear-gradient(black 72%, transparent);
   }
 }
 .orbital-gallery::after {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(0deg, rgba(4,8,14,.93), rgba(4,8,14,.5) 23%, transparent 67%, rgba(4,8,14,.76)),
+    linear-gradient(0deg, var(--night), rgba(4,8,14,.27) 21%, transparent 61%, rgba(4,8,14,.76)),
     linear-gradient(90deg, rgba(4,8,14,.85), rgba(4,8,14,.54) 33%, rgba(4,8,14,.07) 78%);
 }
 .orbital-gallery__intro h1 { font-size: clamp(64px, 7.9vw, 158px); margin-top: 18px; }
@@ -129,6 +130,7 @@
 /* District index and interactive map */
 .orbital-explorer, .orbital-apps { padding-inline: var(--gutter); }
 .orbital-explorer { padding-top: clamp(85px, 9vw, 168px); }
+.orbital-gallery + .orbital-explorer { background: linear-gradient(var(--night), transparent 10rem); }
 .orbital-explorer__intro { scroll-margin-top: 36px; }
 .orbital-explorer--map, .orbital-apps { padding-top: clamp(144px, 11vw, 210px); }
 .orbital-explorer__intro, .orbital-apps__intro {
@@ -195,8 +197,8 @@
 }
 .orbital-picker svg { position: absolute; top: 50%; right: 0; transform: translateY(-50%); pointer-events: none; }
 .orbital-district__photo { display: grid; overflow: hidden; }
-.orbital-district__image { grid-area: 1 / 1; min-width: 0; aspect-ratio: 2.04; }
-.orbital-district__image[src*="/orbital-city/"] { object-position: center 29%; }
+.orbital-district__image { grid-area: 1 / 1; min-width: 0; aspect-ratio: 16/9; }
+.orbital-district__image[src*="/blue-hour/"] { object-position: center 55%; }
 .orbital-district__image[data-pending=true]:nth-child(2) { opacity: 0; }
 .orbital-district__image[data-pending=false]:nth-child(2) { animation: district-photo .52s var(--ease); }
 .orbital-district__intro { margin: 30px 0; }
@@ -366,8 +368,8 @@
   .orbital-explorer--map .orbital-explorer__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 }
 @media (max-width: 780px) {
-  .orbital-gallery { min-height: max(640px, 94svh); padding-top: 140px; }
-  .orbital-gallery::after { background: linear-gradient(0deg, #05090f 0%, #04080ec9 38%, #04080e25 78%, #04080ea8); }
+  .orbital-gallery { min-height: max(640px, 94svh); padding-top: min(82vw, 340px); }
+  .orbital-gallery::after { background: linear-gradient(0deg, var(--night), #04080ece 38%, #04080e12 67%, #04080ea8); }
   .orbital-gallery__intro h1 { font-size: clamp(45px, 11vw, 78px); }
   .orbital-gallery__intro p { font-size: 16px; line-height: 1.5; margin-block: 18px 28px; min-height: 4.5em; }
   .orbital-gallery__actions { gap: 10px; }
@@ -382,7 +384,6 @@
   .orbital-explorer__nav, .orbital-apps__visual { position: static; }
   .orbital-index, .orbital-apps__viewer, .orbital-map__image button span + span { display: none; }
   .orbital-picker { display: block; margin-bottom: 20px; }
-  .orbital-district__image { aspect-ratio: 16/9; }
   .orbital-district__intro { margin: 24px 0; }
   .orbital-district h2, .orbital-apps__reader h2 { font-size: clamp(32px, 8vw, 48px); margin-block: 12px; }
   .orbital-map p { margin-top: 10px; }

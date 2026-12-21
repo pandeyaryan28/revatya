@@ -10,7 +10,7 @@
       <image:caption>Concept of a ring-shaped city above Earth at sunrise.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/sunrise-terrace.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/cafe-terrace.webp</image:loc>
       <image:title>A Day in Orbit</image:title>
       <image:caption>A café promenade and garden terraces in the proposed orbital city.</image:caption>
     </image:image>
@@ -24,9 +24,9 @@
     <loc>https://revatya.com/vision</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/hero/gallery.webp</image:loc>
-      <image:title>Observation Gallery</image:title>
-      <image:caption>A view of Earth from a public gallery in the proposed orbital city.</image:caption>
+      <image:loc>https://revatya.com/images/blue-hour/quiet-court.webp</image:loc>
+      <image:title>Residential courtyard</image:title>
+      <image:caption>A shared garden and reading space in the proposed orbital city.</image:caption>
     </image:image>
   </url>
   <url>
@@ -43,7 +43,7 @@
       <image:caption>Architectural section cutaway showing concentric rings and pressure volume layers.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/civic-gardens.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/civic-gardens.webp</image:loc>
       <image:title>Orbital Habitation Commons</image:title>
       <image:caption>Planted terraces and garden paths connect the homes of the orbital city.</image:caption>
     </image:image>
@@ -52,17 +52,17 @@
     <loc>https://revatya.com/city-atlas</loc>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/residential-walk.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/residential-walk.webp</image:loc>
       <image:title>Habitation District - Revatya City Atlas</image:title>
       <image:caption>A residential walkway connects homes on the habitation ring.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/terminal.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/terminal.webp</image:loc>
       <image:title>Orbital Port and Logistics District</image:title>
       <image:caption>An arched passenger terminal overlooks a docked shuttle and the curve of Earth.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/science-quarter.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/science-quarter.webp</image:loc>
       <image:title>Orbital Science and Research District</image:title>
       <image:caption>Research laboratories surround a glass experiment chamber.</image:caption>
     </image:image>
@@ -71,7 +71,7 @@
     <loc>https://revatya.com/applications</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/fibre-hall.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/fibre-hall.webp</image:loc>
       <image:title>Microgravity Manufacturing in Space</image:title>
       <image:caption>A view along the proposed optical fibre production hall.</image:caption>
     </image:image>
@@ -99,7 +99,7 @@
     <loc>https://revatya.com/research</loc>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/botanical-lab.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/botanical-lab.webp</image:loc>
       <image:title>Botany in Orbit</image:title>
       <image:caption>Glass growth chambers inside the orbital botanical laboratory.</image:caption>
     </image:image>
@@ -118,7 +118,7 @@
     <loc>https://revatya.com/insights</loc>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/orbital-city/design-studio.webp</image:loc>
+      <image:loc>https://revatya.com/images/blue-hour/design-studio.webp</image:loc>
       <image:title>Orbital City Design</image:title>
       <image:caption>A model of the orbital ring in a city planning studio above Earth.</image:caption>
     </image:image>
@@ -131,9 +131,9 @@
     <loc>https://revatya.com/partners</loc>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://revatya.com/images/partners/multidisciplinary-engineering-deck.webp</image:loc>
-      <image:title>Multidisciplinary Aerospace Collaboration</image:title>
-      <image:caption>Engineering collaboration deck for commercial space and research partners.</image:caption>
+      <image:loc>https://revatya.com/images/blue-hour/design-studio.webp</image:loc>
+      <image:title>Orbital city design studio</image:title>
+      <image:caption>Designers study a scale model of the city together.</image:caption>
     </image:image>
   </url>
   <url>

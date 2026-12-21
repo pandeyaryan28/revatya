@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { MAIN_NAVIGATION } from '../../data/siteContent';
 import { RevatyaLogo } from '../ui/RevatyaLogo';
+import { BackgroundFilm } from './BackgroundFilm';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,6 +43,7 @@ export function Navbar() {
     <header className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <RevatyaLogo />
       <div className="mast-actions">
+        <BackgroundFilm menuOpen={open} />
         <Link className="pill pill--line mast-cta" to="/contact">Get in touch <ArrowUpRight size={17} /></Link>
         <button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open} aria-controls="site-links" onClick={() => setOpen(v => !v)} ref={toggle}>

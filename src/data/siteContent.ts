@@ -120,8 +120,8 @@ export interface PartnerPathway {
 }
 
 export const BOTANICAL_LAB = {
-  src: '/images/orbital-city/botanical-lab.webp',
-  alt: 'Glass growth chambers and laboratory terraces overlook Earth and the far side of the orbital city.',
+  src: '/images/blue-hour/botanical-lab.webp',
+  alt: 'Researchers tend seedlings beside glass growth chambers overlooking Earth.',
 };
 
 export const SEO_METADATA: Record<string, PageSeoMeta> = {
@@ -160,7 +160,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'orbital habitat company',
     ],
     schemaType: 'AboutPage',
-    ogImage: '/images/hero/gallery.webp',
+    ogImage: '/images/blue-hour/quiet-court.webp',
   },
   city: {
     title: 'Orbital City Architecture & Space Systems · Revatya',
@@ -175,7 +175,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'orbital city concept',
     ],
     schemaType: 'ItemPage',
-    ogImage: '/images/orbital-city/civic-gardens.webp',
+    ogImage: '/images/blue-hour/civic-gardens.webp',
   },
   cityAtlas: {
     title: 'Interactive Orbital City Atlas & Systems Map · Revatya',
@@ -190,7 +190,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'life support ECLSS',
     ],
     schemaType: 'ItemPage',
-    ogImage: '/images/orbital-city/residential-walk.webp',
+    ogImage: '/images/blue-hour/residential-walk.webp',
   },
   applications: {
     title: 'Commercial Space Applications & Microgravity Industry · Revatya',
@@ -205,7 +205,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'space industry',
     ],
     schemaType: 'WebPage',
-    ogImage: '/images/orbital-city/fibre-hall.webp',
+    ogImage: '/images/blue-hour/fibre-hall.webp',
   },
   spaceEconomy: {
     title: 'The Commercial Space Economy & Infrastructure · Revatya',
@@ -262,7 +262,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'space startup publications',
     ],
     schemaType: 'WebPage',
-    ogImage: '/images/orbital-city/design-studio.webp',
+    ogImage: '/images/blue-hour/design-studio.webp',
   },
   updates: {
     title: 'Progress Updates & Engineering Log · Revatya Space',
@@ -289,7 +289,7 @@ export const SEO_METADATA: Record<string, PageSeoMeta> = {
       'commercial space partners',
     ],
     schemaType: 'WebPage',
-    ogImage: '/images/partners/multidisciplinary-engineering-deck.webp',
+    ogImage: '/images/blue-hour/design-studio.webp',
   },
   join: {
     title: 'Contribute to Orbital Research · Revatya',
@@ -453,8 +453,8 @@ export const HOME_CONTENT = {
         id: 'commons',
         label: 'Human Civic Commons',
         code: 'VIEW 03 · INTERIOR SCALE',
-        src: '/images/orbital-city/civic-gardens.webp',
-        alt: 'A footbridge crosses the gardens of the residential commons, with terraced homes beneath a glass roof overlooking Earth.',
+        src: '/images/blue-hour/civic-gardens.webp',
+        alt: 'Neighbours walk and dine in the residential commons beneath a garden bridge and a broad view of Earth.',
         caption: 'Garden paths and bridges connect homes and cafés in the proposed residential ring.',
         telemetry: 'ACOUSTIC & BIOPHILIC INTERIOR',
       },
@@ -508,9 +508,9 @@ export const HOME_CONTENT = {
     supportingLine:
       'Have a technology, research programme, or capability that may be relevant? Tell us what you are working on and where you see a potential connection.',
     image: {
-      src: '/images/partners/multidisciplinary-engineering-deck.webp',
-      alt: 'Multidisciplinary orbital systems engineering and mission synthesis deck looking out into an active orbital integration bay.',
-      caption: 'Conceptual visualisation: multidisciplinary engineering synthesis across aerospace, architecture, life support, and economics.',
+      src: '/images/blue-hour/design-studio.webp',
+      alt: 'Designers discuss a scale model of the orbital city in a studio overlooking Earth.',
+      caption: 'A shared studio for the teams designing the orbital city.',
       conditionLabel: 'SYSTEMS SYNTHESIS · MULTIDISCIPLINARY COLLABORATION',
     },
   },
@@ -638,8 +638,8 @@ export const CITY_DISTRICTS: CityDistrict[] = [
     relatedResearchIds: ['human-factors', 'radiation-health', 'habitat-life-support'],
     relatedApplicationId: 'habitation-tourism',
     image: {
-      src: '/images/orbital-city/residential-walk.webp',
-      alt: 'A curving walkway links softly lit homes and planted balconies beneath a broad view of Earth.',
+      src: '/images/blue-hour/residential-walk.webp',
+      alt: 'Residents gather along a curved walkway between softly lit homes and a view of Earth.',
       caption: 'An evening walk through the proposed habitation district.',
       conditionLabel: 'SECTOR H 01 · RESIDENTIAL WALKWAYS',
     },
@@ -681,7 +681,7 @@ export const CITY_DISTRICTS: CityDistrict[] = [
     relatedResearchIds: ['orbital-logistics', 'orbital-architecture'],
     relatedApplicationId: 'orbital-port-logistics',
     image: {
-      src: '/images/orbital-city/terminal.webp',
+      src: '/images/blue-hour/terminal.webp',
       alt: 'An arched concourse overlooks a docked shuttle as passengers cross the orbital terminal.',
       caption: 'The arrivals hall connects the docking gates to the city.',
       conditionLabel: 'SECTOR P 01 · PASSENGER TERMINAL',
@@ -724,8 +724,8 @@ export const CITY_DISTRICTS: CityDistrict[] = [
     relatedResearchIds: ['manufacturing-industrial', 'habitat-life-support'],
     relatedApplicationId: 'research-experimentation',
     image: {
-      src: '/images/orbital-city/science-quarter.webp',
-      alt: 'A tall glass experiment chamber stands between two levels of laboratories overlooking Earth.',
+      src: '/images/blue-hour/science-quarter.webp',
+      alt: 'Scientists examine samples beside a glass experiment chamber in a two-level orbital laboratory.',
       caption: 'Shared laboratories surround an experiment chamber in the research district.',
       conditionLabel: 'SECTOR R 02 · MICROGRAVITY LABORATORY MODULE',
     },
@@ -767,8 +767,8 @@ export const CITY_DISTRICTS: CityDistrict[] = [
     relatedResearchIds: ['manufacturing-industrial', 'power-thermal'],
     relatedApplicationId: 'microgravity-manufacturing',
     image: {
-      src: '/images/orbital-city/workshops.webp',
-      alt: 'Daylight passes through rows of optical glass in a district of workshops and elevated walkways.',
+      src: '/images/blue-hour/workshops.webp',
+      alt: 'Technicians inspect optical glass under warm work lights as colleagues cross the workshop.',
       caption: 'Open workbenches connect specialised studios in the proposed manufacturing district.',
       conditionLabel: 'SECTOR M 03 · OPTICAL MATERIALS WORKSHOP',
     },
@@ -846,8 +846,8 @@ export const CITY_DISTRICTS: CityDistrict[] = [
       'Core municipal life support utility reducing the need for every visiting mission or commercial module to carry standalone ECLSS.',
     relatedResearchIds: ['habitat-life-support', 'radiation-health'],
     image: {
-      src: '/images/orbital-city/sky-farm.webp',
-      alt: 'A footbridge spans rows of hydroponic crops and a water channel beneath the curve of Earth.',
+      src: '/images/blue-hour/sky-farm.webp',
+      alt: 'Gardeners harvest vegetables beside a water channel under a footbridge with views of Earth.',
       caption: 'Food gardens follow the curve of the proposed life support district.',
       conditionLabel: 'SECTOR L 05 · HYDROPONIC GARDEN',
     },
@@ -927,9 +927,9 @@ export const CITY_DISTRICTS: CityDistrict[] = [
     relatedResearchIds: ['human-factors', 'radiation-health'],
     relatedApplicationId: 'habitation-tourism',
     image: {
-      src: '/images/orbital-city/sunrise-terrace.webp',
+      src: '/images/blue-hour/cafe-terrace.webp',
       alt: 'A garden promenade winds between cafés and homes, with people strolling beneath the blue curve of Earth.',
-      caption: 'A morning on the café terraces of the orbital city.',
+      caption: 'Residents meet on the café terraces of the orbital city.',
       conditionLabel: 'SECTOR S 07 · GARDEN PROMENADE',
     },
     coordinates: { cx: 290, cy: 345, ring: 'outer', sectorLabel: 'SECTOR S 07 · HUMAN COMMONS' },
@@ -968,8 +968,8 @@ export const APPLICATIONS_LIST: ApplicationItem[] = [
     epistemicStatus: 'Revatya hypothesis',
     relatedResearchIds: ['manufacturing-industrial', 'power-thermal', 'economics-governance'],
     image: {
-      src: '/images/orbital-city/fibre-hall.webp',
-      alt: 'A row of glass fibre towers and workbenches stretches across a sunlit orbital production hall.',
+      src: '/images/blue-hour/fibre-hall.webp',
+      alt: 'Teams work among illuminated fibre drawing towers in an orbital production hall.',
       caption: 'Optical fibre production in the proposed manufacturing district.',
       conditionLabel: 'APPLICATION 01 · OPTICAL FIBRE MANUFACTURING',
     },
@@ -1115,8 +1115,8 @@ export const APPLICATIONS_LIST: ApplicationItem[] = [
     epistemicStatus: 'Concept design',
     relatedResearchIds: ['human-factors', 'habitat-life-support', 'radiation-health'],
     image: {
-      src: '/images/orbital-city/observatory.webp',
-      alt: 'An amphitheatre opens onto a panoramic window where visitors watch sunrise over Earth.',
+      src: '/images/blue-hour/observatory.webp',
+      alt: 'Visitors share the observation gallery overlooking the lights of Earth at dusk.',
       caption: 'A public observatory on the city’s residential ring.',
       conditionLabel: 'APPLICATION 05 · OBSERVATION GALLERY',
     },
@@ -1607,8 +1607,8 @@ export const RESEARCH_PROGRAMMES: ResearchProgramme[] = [
     validationRequirements:
       'Requires human in the loop volumetric mockups, acoustic modelling, and NASA STD 3001 / spacecraft material compliance evaluation.',
     image: {
-      src: '/images/orbital-city/quiet-court.webp',
-      alt: 'An olive tree shades a reading courtyard with softly lit alcoves overlooking Earth at night.',
+      src: '/images/blue-hour/quiet-court.webp',
+      alt: 'Residents read and talk around an olive tree in a courtyard overlooking Earth at night.',
       caption: 'A quiet shared space within the proposed residential neighbourhood.',
       conditionLabel: 'RP 05 · ACOUSTICS & LIGHTING IN SHARED SPACES',
     },

@@ -9,7 +9,7 @@ export function VisionPage() {
     <>
       <PageMeta pageKey="vision" />
       <section className="story-hero vision-hero">
-        <img src="/images/hero/gallery.webp" alt="An adult and a child looking out at Earth from a proposed orbital gallery" fetchPriority="high" />
+        <img src="/images/blue-hour/quiet-court.webp" alt="Residents read and talk around an olive tree in a courtyard overlooking Earth at night." fetchPriority="high" />
         <div className="page-intro">
           <span className="section-kicker micro">Our vision</span>
           <h1 className="display">A place to<br />call home.</h1>
