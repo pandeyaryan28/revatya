@@ -23,18 +23,6 @@ body { isolation: isolate; }
     linear-gradient(180deg, #02060bc2, transparent 30%, transparent 68%, #03070d9c),
     linear-gradient(95deg, #02060de0, #01050bcd 55%, #01050bd9);
 }
-.mast-actions .background-toggle {
-  width: 40px;
-  height: 40px;
-  border-color: #d6e4f453;
-}
-.background-toggle svg { fill: currentColor; stroke-width: 1.3; }
-@media (max-width: 440px) {
-  .mast-actions:has(.background-toggle) { gap: 6px; }
-  .mast-actions .background-toggle { width: 36px; height: 36px; }
-  .mast-actions:has(.background-toggle) .mast-cta { padding-inline: 10px; }
-  .mast-actions:has(.background-toggle) .mast-cta svg { display: none; }
-}
 @media (prefers-reduced-motion: reduce), print {
-  .background-film, .background-toggle { display: none; }
+  .background-film { display: none; }
 }

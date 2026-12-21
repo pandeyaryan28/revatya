@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackgroundFilm } from '../components/layout/BackgroundFilm';
@@ -31,7 +31,7 @@ describe('Background film', () => {
     vi.unstubAllGlobals();
   });
 
-  it('waits for the body, pauses out of view and respects manual pause after reopening the menu', () => {
+  it('plays without controls and pauses when offscreen or covered by the menu', () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause');
     const { rerender } = render(layout());
@@ -39,15 +39,16 @@ describe('Background film', () => {
     inView(true);
     expect(play).toHaveBeenCalledOnce();
     fireEvent.playing(video()!);
+    expect(video()).not.toHaveAttribute('controls');
+    expect(video()).toHaveAttribute('tabindex', '-1');
+    expect(screen.queryByRole('button')).toBeNull();
     inView(false);
     expect(pause).toHaveBeenCalledOnce();
     inView(true);
     expect(play).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByRole('button', { name: 'Pause background video' }));
     rerender(layout(true));
+    expect(pause).toHaveBeenCalledTimes(2);
     rerender(layout());
-    expect(play).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByRole('button', { name: 'Play background video' }));
     expect(play).toHaveBeenCalledTimes(3);
   });
 
@@ -68,11 +69,17 @@ describe('Background film', () => {
     expect(video()).toBeInTheDocument();
   });
 
-  it('offers a manual start if autoplay is blocked and falls back to the page background on error', async () => {
+  it('silently falls back to the page background when autoplay is blocked', async () => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValueOnce(new Error('Autoplay blocked'));
     render(layout());
     inView(true);
-    fireEvent.click(await screen.findByRole('button', { name: 'Play background video' }));
+    await waitFor(() => expect(video()).toBeNull());
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('removes a failed video without showing a control', () => {
+    render(layout());
+    inView(true);
     fireEvent.error(video()!);
     expect(video()).toBeNull();
     expect(screen.queryByRole('button')).toBeNull();

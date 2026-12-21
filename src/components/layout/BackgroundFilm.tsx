@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
 import './background-film.css';
 
 type Connection = EventTarget & { saveData?: boolean };
@@ -11,7 +10,6 @@ export function BackgroundFilm({ menuOpen }: { menuOpen: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   const [allowed, setAllowed] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -52,14 +50,13 @@ export function BackgroundFilm({ menuOpen }: { menuOpen: boolean }) {
     };
   }, [pathname]);
 
-  const active = allowed && visible && !menuOpen && !failed;
-  const playing = active && !paused;
+  const playing = allowed && visible && !menuOpen && !failed;
   useEffect(() => {
     const player = video.current;
     if (!player || !playing) return;
     let current = true;
     player.play().catch(() => {
-      if (current) setPaused(true);
+      if (current) setFailed(true);
     });
     return () => {
       current = false;
@@ -67,25 +64,14 @@ export function BackgroundFilm({ menuOpen }: { menuOpen: boolean }) {
     };
   }, [playing]);
 
-  if (!allowed || failed) return null;
-  const label = paused ? 'Play background video' : 'Pause background video';
-  return (
-    <>
-      {/* Keep a single decoder across pages, outside the filtered navigation bar. */}
-      {(active || ready) && createPortal(
-        <div className="background-film" data-ready={ready} aria-hidden="true">
-          <video ref={video} src="/video/orbit-ambient.mp4" muted playsInline loop
-            preload="none" disablePictureInPicture tabIndex={-1}
-            onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
-        </div>,
-        document.body,
-      )}
-      {active && (
-        <button type="button" className="round-button background-toggle"
-          aria-label={label} title={label} onClick={() => setPaused(value => !value)}>
-          {paused ? <Play size={15} /> : <Pause size={15} />}
-        </button>
-      )}
-    </>
+  if (!allowed || failed || (!playing && !ready)) return null;
+  // Keep the decorative video outside the filtered navigation bar.
+  return createPortal(
+    <div className="background-film" data-ready={ready} aria-hidden="true">
+      <video ref={video} src="/video/orbit-ambient.mp4" muted playsInline loop
+        preload="none" disablePictureInPicture disableRemotePlayback tabIndex={-1}
+        onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
+    </div>,
+    document.body,
   );
 }

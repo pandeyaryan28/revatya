@@ -41,9 +41,9 @@ export function Navbar() {
 
   return (
     <header className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+      <BackgroundFilm menuOpen={open} />
       <RevatyaLogo />
       <div className="mast-actions">
-        <BackgroundFilm menuOpen={open} />
         <Link className="pill pill--line mast-cta" to="/contact">Get in touch <ArrowUpRight size={17} /></Link>
         <button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open} aria-controls="site-links" onClick={() => setOpen(v => !v)} ref={toggle}>
